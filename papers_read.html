@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 641 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 641 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 650 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 650 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,87 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2605.21488" target="_blank" rel="noopener noreferrer">Equilibrium Reasoners: Learning Attractors Enables Scalable Reasoning</a></td>
+                <td>Benhao Huang et al</td>
+                <td>2026</td>
+                <td>looped models, recursive reasoning, dynamical systems</td>
+                <td>ICML 2026</td>
+                <td>The paper asks what internal mechanisms let iterative, weight-tied reasoning models (such as HRM and TRM) generalize beyond memorized patterns and scale with test-time compute. Its core idea is to view these models as latent dynamical systems whose stable attractors should correspond to valid solutions, and to judge test-time scaling by whether trajectories converge toward favorable, reachable attractors. The method, Equilibrium Reasoners (EqR), scales inference along depth (more iterations) and breadth (restarts from multiple initializations) without external verifiers or task-specific priors. Two training interventions shape the landscape: randomized state initialization, which covers multiple basins in training and matches breadth scaling at test time, and noise injection with damping, which reduces premature trapping in wrong basins. The rationale is that breadth only helps once enough depth lets trajectories settle, and that residual convergence becomes a reliable selection signal only once the landscape is shaped so that convergence tracks task correctness. What is new is the attractor framing (landscape, reachability, task alignment) and using residual convergence as a selection rule. Stated limitations: convergence is a learned proxy rather than a certificate, and for an unshaped baseline residual reduction can point to spurious attractors; latent initialization priors are left for future work.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2606.29150" target="_blank" rel="noopener noreferrer">Flow Reasoning Models: Turning Flows Into Efficient Recurrent Reasoners</a></td>
+                <td>Alec Helbling et al</td>
+                <td>2026</td>
+                <td>looped models, flow matching, recursive reasoning</td>
+                <td>Arxiv</td>
+                <td>The paper addresses structured reasoning, where a model must make and revise interdependent decisions to reach a globally consistent solution. The authors argue that autoregressive models commit to choices sequentially and cannot revise earlier ones, while masked diffusion models often need careful decoding schemes to coordinate predictions. Their Flow Reasoning Models (FRMs) adapt continuous flows over discrete structured outputs with a simple recurrent refinement mechanism: the flow model is self-conditioned on its own past outputs, turning one-shot denoising into iterative solution refinement in which decisions can be made and revised in parallel. The new element is Fixed-Point Forcing (FPF), which addresses exposure bias: conventional self-conditioning becomes unreliable at greater recurrent depth because training uses one-step predictions while inference uses recursively generated states. FPF trains on states produced by the model&#x27;s own inference dynamics while keeping the standard flow-matching objective. (Note: written from the abstract only; the full text was unavailable.)</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2301.13196" target="_blank" rel="noopener noreferrer">Looped Transformers as Programmable Computers</a></td>
+                <td>Angeliki Giannou et al</td>
+                <td>2023</td>
+                <td>transformer, looped models, expressivity, theory</td>
+                <td>Arxiv</td>
+                <td>The paper asks whether a transformer can serve as a general-purpose programmable computer instead of a fixed-function model. The core mechanism is a single recurrence: a fixed-depth transformer&#x27;s output is fed back as its input, so the input sequence acts as a punchcard holding instructions, a memory region and a scratchpad. Positional encodings are binary ±1 vectors that serve as both program counter and data pointers. Attention with a high-temperature softmax approximates a hard lookup, so a layer can read or write the memory cell a pointer selects, while ReLU feedforward layers handle pointer increments and conditional branches. The authors combine these blocks into an emulator for SUBLEQ, a one-instruction set computer, then generalize its subtraction step to a family of hardcoded function blocks (FLEQ). The main insight is that the outer loop absorbs program length, so the required depth depends on one instruction rather than the whole program. What is new is treating attention as a reverse-engineerable read/write and control mechanism, with the loop playing the role of a CPU clock. Stated limitations: width grows with log(n) because of positional-encoding bit-width, and softmax error must be controlled through temperature.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2502.05171" target="_blank" rel="noopener noreferrer">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a></td>
+                <td>Jonas Geiping et al</td>
+                <td>2025</td>
+                <td>llm, latent reasoning, looped models, test-time compute</td>
+                <td>Arxiv</td>
+                <td>The paper asks whether test-time compute can be scaled by reasoning in continuous latent space instead of generating longer chain-of-thought text. The model has three parts: a prelude that embeds the input, a core recurrent block iterated on a latent state, and a coda that decodes the final state. The state starts from a random initialization and the input embedding is re-injected at every iteration. During training the number of iterations is sampled per sequence from a log-normal Poisson distribution and backpropagation goes only through the last few iterations, keeping memory fixed regardless of depth. Extra inference compute then simply means more iterations, with no specialized reasoning data and no verbalized steps. The authors argue that input injection and random initialization promote path independence and stable convergence, and that truncated unrolling is a scalable alternative to equilibrium-model and diffusion-style objectives. The new elements are applying this at pretraining scale and getting zero-shot per-token early exits, KV-cache sharing and self-speculative decoding without retraining. Stated limitations: a proof-of-concept with a broadly untested data mixture, only a single recurrent block studied, and latent reasoning may reduce human oversight compared with readable chains of thought.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2604.18839" target="_blank" rel="noopener noreferrer">One Step Forward and K Steps Back: Better Reasoning with Denoising Recursion Models</a></td>
+                <td>Chris Cameron et al</td>
+                <td>2026</td>
+                <td>looped models, recursive reasoning, diffusion</td>
+                <td>Arxiv</td>
+                <td>Looped transformers reuse one block for iterative refinement, but training on long recursive trajectories is unstable and memory-heavy, and methods like TRM rely on truncated backpropagation with deep supervision. Diffusion-style training avoids long unrolls by learning single-step denoising from corrupted targets, but creates a train-test mismatch because the model is never trained on the multi-step refinement it performs at inference. The proposed Denoising Recursion Model (DRM) corrupts the target output with diffusion-style masking, then trains a weight-tied recursive transition to recover the clean target over a fixed window of k steps. This gives a curriculum of intermediate states while training on the same kind of multi-step refinement used at test time, which the authors argue encourages forward-looking rather than greedy updates and requires optimizing only one recursive window. The paper also explores State Perturbation Recursion Models (SPRM), which inject noise into latent states during recursion. The new element is combining diffusion-style corruption with multi-step, weight-tied refinement without truncated backpropagation or deep supervision. Stated limitations include weaker performance on search-heavy tasks, dependence on warm-up recursion steps, mixed SPRM gains, and testing only at small scale.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2604.11791" target="_blank" rel="noopener noreferrer">A Mechanistic Analysis of Looped Reasoning Language Models</a></td>
+                <td>Hugh Blayney et al</td>
+                <td>2026</td>
+                <td>looped models, interpretability, llm</td>
+                <td>NeurIPS 2026</td>
+                <td>The paper asks how looped language models, which reapply the same block of layers repeatedly, compute internally compared with ordinary feedforward Transformers. Its central observation is that in many of the studied models each layer in the recurrent cycle converges to its own fixed point, so the block follows a consistent cyclic trajectory in latent space and attention patterns stabilize across recurrences. The authors measure per-layer behavior with the &#x27;stages of inference&#x27; framework (mixing, embedding, refinement), adapted to attention entropy, and find each loop tends to reproduce the stage structure of a full feedforward model, suggesting looped models can be read as repeated feedforward computation. They trace the convergence to architecture: input injection supports stable fixed points, while normalizing the residual stream can suppress the massive activations that drive mixing stages. A controlled experiment ties stability to test-time extrapolation, since unstable models drift in their stages when run for more recurrences than they were trained on. Stated limitations: limited theory of when looped models are stable, unclear whether stable limiting behavior helps or hinders reasoning, and the analysis covers only cyclic recurrence, not multiple separate blocks.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2603.20589" target="_blank" rel="noopener noreferrer">Generating from Discrete Distributions Using Diffusions: Insights from Random Constraint Satisfaction Problems</a></td>
+                <td>Alankrita Bhatt et al</td>
+                <td>2026</td>
+                <td>diffusion, discrete, constraint satisfaction, theory</td>
+                <td>Arxiv</td>
+                <td>The paper asks how to benchmark generative models for discrete data. Several recent works use random k-SAT as a synthetic benchmark, but without a principled target accuracy or parameter choice. The authors use the theory of random constraint satisfaction problems to pick the setting and to derive a target: the ideal local denoiser that minimizes the score-matching objective in the large-size limit. They study sampling uniform solutions of random k-SAT and k-XORSAT with continuous diffusions and masked discrete diffusions, using both belief-propagation (BP) denoisers and trained neural denoisers. Insights: continuous diffusion beats masked discrete diffusion, contrary to the intuition that discrete diffusion suits discrete data; among local algorithms, BP messages initialized from the cavity (population-dynamics) distribution are optimal; and unmasking order matters, with a reversed leaf-removal ordering reaching the dynamical phase transition for XORSAT and degree-based ordering helping for SAT, while confidence-based ordering gives no gain. The new contributions are the theory-derived target and these ordering results. The link between reconstruction thresholds and actual sampler failure remains open in general.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2605.19376" target="_blank" rel="noopener noreferrer">Generative Recursive Reasoning</a></td>
+                <td>Junyeob Baek et al</td>
+                <td>2026</td>
+                <td>looped models, recursive reasoning, variational inference</td>
+                <td>Arxiv</td>
+                <td>GRAM targets a limitation of recursive reasoning models (RRMs) such as HRM and TRM: their deterministic latent recursion follows a single trajectory and collapses multiple valid solutions into one prediction. The core idea is to make each latent transition stochastic: a deterministic update is perturbed by a learned, state-dependent Gaussian term whose mean steers the trajectory and whose variance controls exploration. In the hierarchical version, noise enters only the slower high-level state while low-level refinement stays deterministic. Training uses amortized variational inference, with a posterior that sees the target and a KL term pulling the prior toward it, via a truncated-gradient surrogate of the ELBO. Because trajectories can be sampled in parallel and aggregated by voting, width becomes a second inference-time scaling axis beside depth, and an empty input yields unconditional generation. The authors attribute the gains to the variational formulation rather than randomness alone, based on ablations. Stated limitations: sequential deep supervision limits training efficiency and scaling to large models, the surrogate objective is biased, and plausible but invalid outputs could be mistaken for verified solutions.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2606.24773" target="_blank" rel="noopener noreferrer">Posterior Refinement: Fast Language Generation via Any-Order Flow Maps</a></td>
+                <td>Manan Agarwal et al</td>
+                <td>2026</td>
+                <td>llm, diffusion, flow maps, any-order generation</td>
+                <td>Arxiv</td>
+                <td>The paper addresses a tension in non-autoregressive language generation. Masked diffusion models (MDMs) allow flexible any-order decoding but degrade when many tokens are unmasked at once, while flow map language models (FMLMs) generate the whole sequence jointly and work in few steps but cannot condition on partial context the way MDMs do. The authors propose FMLM+, which lifts FMLM&#x27;s noising to a masking-style schedule so some positions stay clean, letting the model condition on arbitrary context with no extra architecture. The core mechanism, Posterior Refinement, exploits the fact that joint transport gives each token a confidence conditioned on the full draft: low-confidence tokens are re-noised and regenerated, confident ones are committed, and this repeats over rounds. They argue this works because a-priori marginal confidence mixes aleatoric and epistemic uncertainty and fails on multimodal data, whereas the trajectory&#x27;s rounding error exposes model uncertainty. They also show the MDM objective is a boundary case of the FMLM+ objective, which allows distillation from and initialization with pretrained MDMs. Stated limitations: only progressive self-distillation was tried, committed tokens stay fixed so earlier errors cannot be revised, and training from scratch is suboptimal.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/2606.18206" target="_blank" rel="noopener noreferrer">Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</a></td>
