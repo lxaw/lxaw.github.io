@@ -286,5 +286,41 @@
     "venue": "NeurIPS 2026",
     "description": "This paper asks how to estimate the policy gradient for masked diffusion language models when the order in which positions are revealed is itself computed from the model's own logits, making it an endogenous latent variable with an enormous discrete space. Sequence-level rewards see only the finished response, so a trajectory-level estimator that follows one sampled reveal path attributes reward to order randomness the reward never observes. FEROM instead targets the rollout-induced marginal response policy and derives a Rao-Blackwellized identity (Fisher's identity) showing the marginal gradient has covariance no larger than the trajectory gradient. It writes the marginal score as a sum over edges of a reveal-state DAG weighted by posterior edge occupancy. Since exact occupancies are combinatorial, Frontier Reveal Marginalization keeps a frontier of high-mass partial states, computes local reveal probabilities exactly from confidence-score CDFs without extra forwards, scores several tokens per forward with macro reveals, and branches to cover alternative orders under a fixed state-evaluation budget. FEROM-GRPO then uses a detached token-score surrogate. On LLaDA-8B-Instruct at 256 tokens, it leads compared small-budget baselines on MATH-500 (43.9) and HumanEval (46.3) and ranks second on GSM8K (85.7), trailing on MBPP. Offline studies show better marginal-gradient alignment with larger budgets, and differentiating the reveal-order term destabilized training.",
     "link": "https://arxiv.org/pdf/2611.10369"
+  },
+  {
+    "title": "Looped Models are Fast Multi-Token Predictors",
+    "author": "Ayhan Suleymanzade et al",
+    "year": "2026",
+    "topic": "llm, speculative decoding, looped models",
+    "venue": "Arxiv",
+    "description": "Floodgates is a lossless self-speculative decoding method for looped language models, which apply one shared block of layers repeatedly per token. To draft k tokens, it appends k copies of a learnable mask vector after the latest token and runs a single shallow loop over these slots in parallel, with the slots attending to the deep prefix cache (the final-loop keys and values the verifier has already computed). The drafter is a set of low-rank (LoRA) adapters active only at the draft slots, so the verifier weights are unchanged. The adapters are trained on the target model's own generations with exponentially decaying per-slot loss weights. Optional elastic drafting applies extra passes of the pretrained loop over a window of draft positions, with no extra training, to trade drafting cost against acceptance on deeper models. Verification is a single full-model pass: greedy drafts are accepted up to the first mismatch, and sampled drafts use the standard speculative acceptance rule. Avoiding depth pipelining also reduces per-depth cache memory under batching. The abstract reports up to 7.5x speedup over plain decoding across seven models and five benchmarks, making it the fastest lossless method in most cases.",
+    "link": "https://arxiv.org/pdf/2611.33896"
+  },
+  {
+    "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "author": "Lakshya A Agrawal et al",
+    "year": "2025",
+    "topic": "llm, prompt optimization, reinforcement learning",
+    "venue": "ICLR 2026 (Oral)",
+    "description": "GEPA (Genetic-Pareto) is a prompt optimizer for any AI system containing one or more LLM prompts. It samples trajectories (reasoning, tool calls, and tool outputs), reflects on them in natural language to diagnose problems, proposes and tests prompt updates, and combines complementary lessons from the Pareto frontier of its own attempts. The central claim is that natural-language reflection is a richer learning signal than the sparse scalar rewards used by policy-gradient RL methods such as GRPO, so even a few rollouts can yield large quality gains. Across six tasks, GEPA beats GRPO by 6% on average and by up to 20% while using up to 35x fewer rollouts, and beats the prompt optimizer MIPROv2 by over 10% (e.g. +12% accuracy on AIME-2025). It also shows promise as an inference-time search strategy for code optimization.",
+    "link": "https://arxiv.org/pdf/2507.19457"
+  },
+  {
+    "title": "Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models",
+    "author": "Avi Singh et al",
+    "year": "2023",
+    "topic": "llm, self-training, reasoning",
+    "venue": "TMLR",
+    "description": "This paper asks whether language models can improve beyond the limits of human-written data on tasks where outputs can be checked with a scalar signal, such as math problems with verifiable answers. The method, ReST^EM, is a simple self-training loop framed as expectation-maximization: each iteration samples candidate solutions from the current model (E-step), keeps only those receiving positive binary feedback from a verifier, and fine-tunes on the retained samples (M-step), repeating for a few rounds. Evaluated with PaLM-2 models on the MATH reasoning benchmark and the APPS coding benchmark, ReST^EM scales favorably with model size and significantly outperforms fine-tuning on human data alone, suggesting that self-training with feedback can substantially reduce dependence on human-generated data.",
+    "link": "https://arxiv.org/pdf/2312.06585"
+  },
+  {
+    "title": "Linear Transformers Are Secretly Fast Weight Programmers",
+    "author": "Imanol Schlag et al",
+    "year": "2021",
+    "topic": "attention, transformer, linear attention, fast weights",
+    "venue": "ICML 2021",
+    "description": "This paper shows that linearized self-attention is formally equivalent to the fast weight controllers of the early 1990s, where a slow network learns by gradient descent to write additive outer products of keys and values into the weights of a fast network that acts as a finite, dynamically updated memory. This view exposes a memory capacity limit in linearized attention variants, since purely additive writes accumulate interference. To address it, the authors replace the additive update with a delta-rule-style update that corrects the currently stored key-to-value mapping, let the network compute dynamically changing learning rates, and propose a new kernel function for linearizing attention that balances simplicity and effectiveness. Experiments on synthetic retrieval problems, machine translation, and language modelling demonstrate the benefits of these changes.",
+    "link": "https://arxiv.org/pdf/2102.11174"
   }
 ]

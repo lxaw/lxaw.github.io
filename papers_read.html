@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 632 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 632 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 636 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 636 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,42 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2102.11174" target="_blank" rel="noopener noreferrer">Linear Transformers Are Secretly Fast Weight Programmers</a></td>
+                <td>Imanol Schlag et al</td>
+                <td>2021</td>
+                <td>attention, transformer, linear attention, fast weights</td>
+                <td>ICML 2021</td>
+                <td>This paper shows that linearized self-attention is formally equivalent to the fast weight controllers of the early 1990s, where a slow network learns by gradient descent to write additive outer products of keys and values into the weights of a fast network that acts as a finite, dynamically updated memory. This view exposes a memory capacity limit in linearized attention variants, since purely additive writes accumulate interference. To address it, the authors replace the additive update with a delta-rule-style update that corrects the currently stored key-to-value mapping, let the network compute dynamically changing learning rates, and propose a new kernel function for linearizing attention that balances simplicity and effectiveness. Experiments on synthetic retrieval problems, machine translation, and language modelling demonstrate the benefits of these changes.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2312.06585" target="_blank" rel="noopener noreferrer">Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models</a></td>
+                <td>Avi Singh et al</td>
+                <td>2023</td>
+                <td>llm, self-training, reasoning</td>
+                <td>TMLR</td>
+                <td>This paper asks whether language models can improve beyond the limits of human-written data on tasks where outputs can be checked with a scalar signal, such as math problems with verifiable answers. The method, ReST^EM, is a simple self-training loop framed as expectation-maximization: each iteration samples candidate solutions from the current model (E-step), keeps only those receiving positive binary feedback from a verifier, and fine-tunes on the retained samples (M-step), repeating for a few rounds. Evaluated with PaLM-2 models on the MATH reasoning benchmark and the APPS coding benchmark, ReST^EM scales favorably with model size and significantly outperforms fine-tuning on human data alone, suggesting that self-training with feedback can substantially reduce dependence on human-generated data.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2507.19457" target="_blank" rel="noopener noreferrer">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</a></td>
+                <td>Lakshya A Agrawal et al</td>
+                <td>2025</td>
+                <td>llm, prompt optimization, reinforcement learning</td>
+                <td>ICLR 2026 (Oral)</td>
+                <td>GEPA (Genetic-Pareto) is a prompt optimizer for any AI system containing one or more LLM prompts. It samples trajectories (reasoning, tool calls, and tool outputs), reflects on them in natural language to diagnose problems, proposes and tests prompt updates, and combines complementary lessons from the Pareto frontier of its own attempts. The central claim is that natural-language reflection is a richer learning signal than the sparse scalar rewards used by policy-gradient RL methods such as GRPO, so even a few rollouts can yield large quality gains. Across six tasks, GEPA beats GRPO by 6% on average and by up to 20% while using up to 35x fewer rollouts, and beats the prompt optimizer MIPROv2 by over 10% (e.g. +12% accuracy on AIME-2025). It also shows promise as an inference-time search strategy for code optimization.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2611.33896" target="_blank" rel="noopener noreferrer">Looped Models are Fast Multi-Token Predictors</a></td>
+                <td>Ayhan Suleymanzade et al</td>
+                <td>2026</td>
+                <td>llm, speculative decoding, looped models</td>
+                <td>Arxiv</td>
+                <td>Floodgates is a lossless self-speculative decoding method for looped language models, which apply one shared block of layers repeatedly per token. To draft k tokens, it appends k copies of a learnable mask vector after the latest token and runs a single shallow loop over these slots in parallel, with the slots attending to the deep prefix cache (the final-loop keys and values the verifier has already computed). The drafter is a set of low-rank (LoRA) adapters active only at the draft slots, so the verifier weights are unchanged. The adapters are trained on the target model&#x27;s own generations with exponentially decaying per-slot loss weights. Optional elastic drafting applies extra passes of the pretrained loop over a window of draft positions, with no extra training, to trade drafting cost against acceptance on deeper models. Verification is a single full-model pass: greedy drafts are accepted up to the first mismatch, and sampled drafts use the standard speculative acceptance rule. Avoiding depth pipelining also reduces per-depth cache memory under batching. The abstract reports up to 7.5x speedup over plain decoding across seven models and five benchmarks, making it the fastest lossless method in most cases.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/2611.10369" target="_blank" rel="noopener noreferrer">FEROM: Frontier Endogenous Reveal-Order Marginal Policy Optimization for Masked Diffusion LMs</a></td>
