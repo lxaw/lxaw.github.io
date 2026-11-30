@@ -340,5 +340,32 @@
     "venue": "Arxiv",
     "description": "Looped models solve hard problems by repeatedly updating a hidden state, but full backpropagation through time is costly and unstable, so training usually cuts gradients after one or a few updates. Early updates then get no direct signal to prepare state for later ones, and a deterministic loop gives only one prediction per problem. The core idea is to train the recurrent denoiser with local flow-matching denoising losses at several noise levels. Sampled timesteps are sorted so the noise level falls over time, and one noise-target pair is shared across all steps; this temporal association pushes each step to reuse features carried in the recurrent state. Gradients are stopped between steps, so no backpropagation through time is needed, and adaptive computation time halts steps once accuracy saturates. At inference, the learned denoiser is integrated as a probability flow with the recurrent state carried along: a finer time grid adds compute, and stochastic integration lets different noise samples reach distinct solutions. What is new is tying looped computation to flow integration, so the recurrence unfolds along the flow trajectory rather than as a fixed-depth loop.",
     "link": "https://arxiv.org/pdf/2609.11801"
+  },
+  {
+    "title": "Full-bandwidth Transformer",
+    "author": "Xi Wang et al",
+    "year": "2026",
+    "topic": "llm, transformer, latent feedback, architecture",
+    "venue": "Arxiv",
+    "description": "In standard autoregressive decoding, the only feedback from one step to the next is the sampled token, so the top-layer hidden state is discarded and deep-layer computation can re-enter the bottom of the stack only through a single token. The core idea is latent feedback: at each step the previous top-layer hidden state is fused with the sampled token embedding through a gated linear unit (the hidden state carries the value pathway and the token embedding acts as a multiplicative gate), and the result is fed back as the next input. Every layer, including the shallowest, can then read top-layer information from past positions, while the fusion preserves dimension so the architecture and KV cache are unchanged and the extra per-token cost is two D×D matrix multiplications. Training is the hard part because the recurrence is sequential, so the authors approximate it with several parallel forward passes, each shifting the previous pass's states by one position and fusing them with the token embeddings, plus a prefix mixin that matches the prompt-to-generation boundary seen at inference. A scheduling insight is that two feedback passes alone gave a recurrence that diverged beyond its trained depth, while mixing in a small fraction of three-pass batches made it stable, with feedback introduced late in training. The new element is widening the vertical channel between decoding steps while keeping a standard transformer.",
+    "link": "https://arxiv.org/pdf/2608.08888"
+  },
+  {
+    "title": "Less is More: Recursive Reasoning with Tiny Networks",
+    "author": "Alexia Jolicoeur-Martineau",
+    "year": "2025",
+    "topic": "recursive reasoning, tiny networks, looped models",
+    "venue": "Arxiv",
+    "description": "This paper revisits the Hierarchical Reasoning Model (HRM), which uses two small recursing networks trained with deep supervision, and argues its design is more complicated than necessary. The proposed Tiny Recursion Model (TRM) uses a single two-layer network that maintains a latent reasoning state z and a current answer y. Each supervision step runs n latent updates of z from (x, y, z), then one update of y. Of T such passes, T-1 run without gradients and only the last is backpropagated through, which drops HRM's one-step fixed-point gradient approximation since backpropagation covers a full recursion instead of assuming convergence. The author argues the two-feature split is neither hierarchical nor biological: y is simply the decodable answer and z acts like chain-of-thought memory. Further simplifications are a halting head trained with only a binary cross-entropy loss (removing the extra forward pass HRM needs for its Q-learning continue loss) and an exponential moving average of weights for stability on small data. The explanation offered is that tiny networks with deep recursion and deep supervision avoid the overfitting that larger, deeper models show on scarce data. The novelty is mainly simplification and ablation rather than a new mechanism. Stated limitations: no theory for why recursion beats extra depth, the MLP-for-attention swap works only on small fixed grids, and the models are deterministic supervised predictors, so generative extensions are left to future work.",
+    "link": "https://arxiv.org/pdf/2510.04871"
+  },
+  {
+    "title": "Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers",
+    "author": "Sajad Movahedi et al",
+    "year": "2026",
+    "topic": "looped models, transformer, fixed point, recursive reasoning",
+    "venue": "NeurIPS 2026",
+    "description": "FPRM targets a depth-induced signal propagation problem in looped Transformers, where extra loops fail to add effective depth. Current looped reasoners (HRM, TRM) use post-norm to keep activations bounded, but that hurts trainability at depth. The core mechanism switches to pre-norm and restores boundedness with learnable residual scales: one pair inside each loop for the residual and sub-layer outputs, and one pair that re-injects the input between loops. The authors prove the iterates stay bounded under this coupling and that a small input-mixing coefficient makes the update locally contractive, though they note these classical results are not claimed as novel. Halting uses convergence itself: iteration stops when a relative residual falls below a tolerance, and a damped update with step size decayed after stalled progress suppresses oscillation around the fixed point, so no separate ACT halting head is needed. The authors also argue that the hierarchy in HRM and TRM mainly helps by improving signal propagation, and they drop it. Stated limitations: experiments cover only algorithmic tasks (not natural language) and only Transformer architectures, and the ACT-versus-fixed-point comparison is partly an engineering matter since halted samples stay in the batch until the last one halts.",
+    "link": "https://arxiv.org/pdf/2606.18206"
   }
 ]
