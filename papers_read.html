@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 683 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 683 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 685 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 685 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,24 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2612.03329" target="_blank" rel="noopener noreferrer">Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research</a></td>
+                <td>Bohan Lyu et al</td>
+                <td>2026</td>
+                <td>AI research agents, machine learning benchmarks, reproducibility, evaluation integrity, research methodology</td>
+                <td>Arxiv</td>
+                <td>FantasticML treats an active research question and its competing methods as the unit of evaluation. Domain experts choose the questions and supervise reproductions of the reference methods under a common protocol. Each task lets an agent change the component under study within resource limits, and a separate verifier evaluates the submitted code on hidden settings across datasets, models, or scales. The scoring rule measures progress as a reduction in the log of the remaining gap to the metric&#x27;s attainable limit. It uses a zero-skill starting point and a floor estimated from measurement noise, so scores retain their meaning as reference methods improve. The authors distinguish recombining existing techniques from diagnosing why a method fails and introducing a mechanism that addresses the cause. They also introduce FanML-Alchemy, a lightweight proxy that asks models to rank methods using questions built from real experiment logs. The controlled setup lets experts attribute gains to the component being studied, but it cannot capture advances that redefine the research problem.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2605.22791" target="_blank" rel="noopener noreferrer">Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention</a></td>
+                <td>Ali Hatamizadeh et al</td>
+                <td>2026</td>
+                <td>linear attention, recurrent models, fast weights, associative memory, efficient training</td>
+                <td>NeurIPS</td>
+                <td>Linear recurrent attention compresses past tokens into a fixed-size key-value memory, where associations can interfere as the history grows. Delta-rule models edit that memory by subtracting the old read and inserting a new value, but a shared scalar controls both operations. Gated DeltaNet-2 gives each operation its own channel-wise gate. After channel-wise decay, the erase gate selects which key coordinates are used to read the old association, and the write gate selects which channels of the incoming value to store. The original key still determines the direction of the correction. This lets the model regulate broad forgetting, targeted removal, and selective insertion independently. Tying the erase and write gates back to one scalar recovers Kimi Delta Attention, and making decay scalar as well recovers Gated DeltaNet. The training algorithm absorbs cumulative decay into the two factors of each rank-one erase, so a compact WY representation still reduces within-chunk work to a triangular solve and dense matrix products. The backward pass accounts for the two gates separately. The extra gates add some training and decoding overhead, and higher-order permutation composition remains difficult for the fixed-state model.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/2612.02451" target="_blank" rel="noopener noreferrer">Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers</a></td>

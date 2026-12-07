@@ -745,5 +745,23 @@
     "venue": "Arxiv",
     "description": "Looped diffusion transformers (Looped-DiT) gain depth by reusing a shared block group several times per sampling step, but sampling stays slow because every step runs the whole network, repeated passes included. Training-free caching methods typically compute a fixed number of warm-up steps in full and then reuse cached results. The authors observe that different images need very different warm-up lengths on Looped-DiT, so a fixed warm-up wastes full steps on some images and is too short for others. LoopCache has two training-free parts. First, loop-guided adaptive warm-up ends each image's warm-up when the loop update, the total change made by the shared loop passes, settles; this signal reflects how much the network is still revising its prediction, separates early- and late-committing images better than the change in the output, and comes from computation already done, so it adds no forward passes. Second, a drift-corrected velocity cache reuses the cached velocity on skipped steps instead of the commonly used residual, which drifts faster as more steps are skipped, and adds a correction estimated from velocities at both ends of the skipped run at each refresh, switched off near the end of sampling because it adds fine-grained noise. The new idea is using the loop update as the signal for when caching can begin. Limitations: it is designed for Looped-DiT, extending to other looped models or non-looped DiTs is future work, evaluation covers one model, the threshold is tuned per speed, and some scores rely on an LLM judge.",
     "link": "https://arxiv.org/pdf/2612.02451"
+  },
+  {
+    "title": "Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention",
+    "author": "Ali Hatamizadeh et al",
+    "year": "2026",
+    "topic": "linear attention, recurrent models, fast weights, associative memory, efficient training",
+    "venue": "NeurIPS",
+    "description": "Linear recurrent attention compresses past tokens into a fixed-size key-value memory, where associations can interfere as the history grows. Delta-rule models edit that memory by subtracting the old read and inserting a new value, but a shared scalar controls both operations. Gated DeltaNet-2 gives each operation its own channel-wise gate. After channel-wise decay, the erase gate selects which key coordinates are used to read the old association, and the write gate selects which channels of the incoming value to store. The original key still determines the direction of the correction. This lets the model regulate broad forgetting, targeted removal, and selective insertion independently. Tying the erase and write gates back to one scalar recovers Kimi Delta Attention, and making decay scalar as well recovers Gated DeltaNet. The training algorithm absorbs cumulative decay into the two factors of each rank-one erase, so a compact WY representation still reduces within-chunk work to a triangular solve and dense matrix products. The backward pass accounts for the two gates separately. The extra gates add some training and decoding overhead, and higher-order permutation composition remains difficult for the fixed-state model.",
+    "link": "https://arxiv.org/pdf/2605.22791"
+  },
+  {
+    "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+    "author": "Bohan Lyu et al",
+    "year": "2026",
+    "topic": "AI research agents, machine learning benchmarks, reproducibility, evaluation integrity, research methodology",
+    "venue": "Arxiv",
+    "description": "FantasticML treats an active research question and its competing methods as the unit of evaluation. Domain experts choose the questions and supervise reproductions of the reference methods under a common protocol. Each task lets an agent change the component under study within resource limits, and a separate verifier evaluates the submitted code on hidden settings across datasets, models, or scales. The scoring rule measures progress as a reduction in the log of the remaining gap to the metric's attainable limit. It uses a zero-skill starting point and a floor estimated from measurement noise, so scores retain their meaning as reference methods improve. The authors distinguish recombining existing techniques from diagnosing why a method fails and introducing a mechanism that addresses the cause. They also introduce FanML-Alchemy, a lightweight proxy that asks models to rank methods using questions built from real experiment logs. The controlled setup lets experts attribute gains to the component being studied, but it cannot capture advances that redefine the research problem.",
+    "link": "https://arxiv.org/pdf/2612.03329"
   }
 ]
