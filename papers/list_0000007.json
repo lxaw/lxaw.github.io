@@ -763,5 +763,59 @@
     "venue": "Arxiv",
     "description": "FantasticML treats an active research question and its competing methods as the unit of evaluation. Domain experts choose the questions and supervise reproductions of the reference methods under a common protocol. Each task lets an agent change the component under study within resource limits, and a separate verifier evaluates the submitted code on hidden settings across datasets, models, or scales. The scoring rule measures progress as a reduction in the log of the remaining gap to the metric's attainable limit. It uses a zero-skill starting point and a floor estimated from measurement noise, so scores retain their meaning as reference methods improve. The authors distinguish recombining existing techniques from diagnosing why a method fails and introducing a mechanism that addresses the cause. They also introduce FanML-Alchemy, a lightweight proxy that asks models to rank methods using questions built from real experiment logs. The controlled setup lets experts attribute gains to the component being studied, but it cannot capture advances that redefine the research problem.",
     "link": "https://arxiv.org/pdf/2612.03329"
+  },
+  {
+    "title": "Mamba-3: Improved Sequence Modeling using State Space Principles",
+    "author": "Aakash Lahoti et al",
+    "year": "2026",
+    "topic": "state space models, recurrent models, state tracking, discretization, inference efficiency",
+    "venue": "Arxiv",
+    "description": "Mamba-3 revisits the continuous-time state space model behind Mamba to make its fixed-size recurrence more expressive and make better use of hardware during decoding. Its exponential-trapezoidal discretization combines the previous and current token's state inputs with data-dependent weights. This acts like a two-tap convolution inside the recurrence and still admits parallel training through state space duality. The model also restores complex-valued transitions, which can rotate pairs of state coordinates and represent cyclic state changes. The paper shows how to implement those dynamics with cumulative, data-dependent rotary transformations of the input and output projections while keeping the core recurrence real-valued. Finally, the multi-input, multi-output variant makes several writes to and reads from one shared state per token. This does more arithmetic for each state transfer, which targets the memory-bandwidth bottleneck in recurrent decoding. The tradeoff is additional training compute. Together, the changes give a recurrent layer more control over how it incorporates new inputs, what state transitions it can express, and how much work it can do while its state is in memory.",
+    "link": "https://arxiv.org/pdf/2603.15569"
+  },
+  {
+    "title": "The Dual Form of Neural Networks Revisited: Connecting Test Time Predictions to Training Patterns via Spotlights of Attention",
+    "author": "Kazuki Irie et al",
+    "year": "2022",
+    "topic": "interpretability, dual form, training data attribution, attention, gradient descent",
+    "venue": "ICML",
+    "description": "A linear layer trained by gradient descent can be written as its initial weight matrix plus a sum of outer-product updates, one for each training example as it was seen by the optimizer. The dual form uses the training-time input activation as a key and the corresponding negative loss gradient scaled by the learning rate as a value. A test activation queries those keys through unnormalized dot products. The resulting weighted sum, plus the contribution of the initial weights, exactly reproduces the layer's output. The paper applies this old perceptron identity inside deep networks to visualize which training patterns a test input draws on at different layers. The keys are the representations seen during training, so they can change as earlier layers learn. The analysis covers image classification, continual learning, and language modeling. It requires recording the relevant activations and errors during training and grows with the number of training presentations. The scores expose how examples are weighted in one layer, with the downstream computation still needed to explain the final prediction.",
+    "link": "https://arxiv.org/pdf/2202.05798"
+  },
+  {
+    "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
+    "author": "Yu Sun et al",
+    "year": "2024",
+    "topic": "test-time training, recurrent models, fast weights, meta-learning, linear attention",
+    "venue": "Arxiv",
+    "description": "Test-Time Training (TTT) layers represent the recurrent state as the weights of a small model. For each token, an inner learning rule updates those weights to predict one learned projection of the token from another, then queries the adapted model using a third projection. The outer language-model training loop learns these projections through the next-token objective, so it can shape what the inner model learns to retain from a sequence. TTT-Linear uses a linear inner model and TTT-MLP uses a two-layer network. To balance adaptation with parallelism, mini-batch TTT computes token gradients against a shared state at the start of a chunk and accumulates them causally for each output. An equivalent dual form expresses these computations as matrix products without materializing every intermediate state. The framework also recovers unnormalized linear attention as a special case with a linear learner and batch gradient descent. The layer keeps a fixed-size state for a given inner model, although overhead from moving the inner weights and activations remains a practical obstacle for TTT-MLP.",
+    "link": "https://arxiv.org/pdf/2407.04620"
+  },
+  {
+    "title": "Unlocking State-Tracking in Linear RNNs Through Negative Eigenvalues",
+    "author": "Riccardo Grazzi et al",
+    "year": "2025",
+    "topic": "linear RNNs, state tracking, eigenvalues, formal languages, DeltaNet",
+    "venue": "ICLR",
+    "description": "A simple way to track parity is to flip the sign of a state whenever a 1 appears. The paper proves that finite-precision linear RNNs with nonnegative real transition eigenvalues cannot sustain that alternation for arbitrary sequence lengths. Allowing a negative eigenvalue gives a simple sign-flip solution. Counting modulo three requires richer dynamics. Real triangular transitions stay triangular under composition, whereas products of non-diagonal reflections can rotate the state through a longer cycle. The authors adapt Mamba and DeltaNet to admit negative eigenvalues, with DeltaNet's rank-one updates providing the generalized Householder factors used in the theory. They show that products of these factors can implement permutation transitions and that a cascade of such recurrent layers can implement any finite automaton, establishing expressivity for regular languages. This is an existence result for sufficiently expressive models. The capabilities of ordinary stacked DeltaNet with a single factor per layer remain partly open. Negative transitions also complicate the log-space cumulative products used to improve numerical accuracy in some diagonal models.",
+    "link": "https://arxiv.org/pdf/2411.12537"
+  },
+  {
+    "title": "It's All Connected: A Journey Through Test-Time Memorization, Attentional Bias, Retention, and Online Optimization",
+    "author": "Ali Behrouz et al",
+    "year": "2025",
+    "topic": "associative memory, online optimization, test-time training, retention, recurrent models",
+    "venue": "Arxiv",
+    "description": "Miras interprets sequence layers as associative memories that learn to map keys to values as tokens arrive. It separates the memory architecture from the internal objective that determines which associations to learn, the retention regularizer that governs what persists, and the optimizer that updates the memory. The paper develops two views of these updates, one as regularized online regression over the prefix and one as fitting the latest token while retaining information from the previous state. In this framing, a dot-product objective yields Hebbian-style additive writes, squared-error regression yields delta-rule corrections, and a familiar forget gate can arise from regularization. The framework also gives three MLP-based memories. Moneta uses an Lp regression objective and norm-based retention, Yaad uses a Huber loss to temper updates from large errors, and Memora uses KL-based retention with a normalized memory. To train these nonlinear memories in parallel, the authors evaluate gradients for a chunk at its starting state. That approximation makes the within-chunk recurrence easier to batch but delays when later gradients reflect updates from earlier tokens.",
+    "link": "https://arxiv.org/pdf/2504.13173"
+  },
+  {
+    "title": "Jamba: A Hybrid Transformer-Mamba Language Model",
+    "author": "Opher Lieber et al",
+    "year": "2024",
+    "topic": "hybrid architectures, state space models, Transformers, mixture of experts, long context",
+    "venue": "Arxiv",
+    "description": "Jamba builds a decoder by interleaving grouped-query attention with Mamba state space layers and replacing selected feed-forward networks with sparsely routed experts. The two choices address different constraints. Mamba layers summarize prior tokens in a fixed-size recurrent state, so only the attention layers need a growing key-value cache. Sparse routing increases the number of available parameters while controlling how many each token activates. The released design puts one attention layer in each eight-layer block and uses expert routing in every other feed-forward layer, but the architecture exposes both frequencies as design choices. The authors use few-shot answer formatting to motivate keeping some attention and present an example of an attention head reading labels from earlier demonstrations. They frame the connection to induction heads as a hypothesis. The paper also describes adding RMS normalization inside the Mamba layers after tracing large-scale training spikes to their activations. Jamba omits explicit position encodings, with the ordered recurrence offered as a possible source of positional information.",
+    "link": "https://arxiv.org/pdf/2403.19887"
   }
 ]
