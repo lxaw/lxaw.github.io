@@ -457,5 +457,57 @@
     "importance": 2,
     "description": "Iran declares the strait closed and threatens to attack passing ships, cutting off a large share of the world's oil and gas exports.",
     "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+  },
+  {
+    "id": "iran-2026-mojtaba-khamenei-named-supreme-leader",
+    "title": "Mojtaba Khamenei named supreme leader",
+    "date": "8 Mar 2026",
+    "year-from": 2026,
+    "place": "Tehran",
+    "lat": 35.69,
+    "lon": 51.39,
+    "country": "Iran",
+    "importance": 2,
+    "description": "The Assembly of Experts names Ali Khamenei's son his successor; he is not seen in public afterwards and is believed to have been hurt in the war's opening strikes.",
+    "source": "https://en.wikipedia.org/wiki/Mojtaba_Khamenei"
+  },
+  {
+    "id": "iran-2026-ceasefire-and-the-strait-reopened",
+    "title": "Ceasefire and the strait reopened",
+    "date": "8 Apr 2026",
+    "year-from": 2026,
+    "place": "Strait of Hormuz",
+    "lat": 26.57,
+    "lon": 56.25,
+    "country": "Iran",
+    "importance": 2,
+    "description": "A two-week ceasefire mediated by Pakistan takes hold on condition that Iran reopens the Strait of Hormuz; on 21 April it is extended indefinitely.",
+    "source": "https://en.wikipedia.org/wiki/2026_Iran_war"
+  },
+  {
+    "id": "iran-2026-memorandum-to-end-the-war",
+    "title": "Memorandum to end the war",
+    "date": "14 Jun 2026",
+    "year-from": 2026,
+    "place": "Tehran",
+    "lat": 35.69,
+    "lon": 51.39,
+    "country": "Iran",
+    "importance": 2,
+    "description": "The United States and Iran sign a 14-point memorandum of understanding to end the war, lifting the blockades on both sides.",
+    "source": "https://en.wikipedia.org/wiki/2026_Iran_war"
+  },
+  {
+    "id": "iran-2026-ceasefire-collapses",
+    "title": "Ceasefire collapses",
+    "date": "8 Jul 2026",
+    "year-from": 2026,
+    "place": "Strait of Hormuz",
+    "lat": 26.57,
+    "lon": 56.25,
+    "country": "Iran",
+    "importance": 2,
+    "description": "Trump declares the agreement over after Iran attacks three commercial ships in the strait, and the war returns to intermittent strikes, a US naval blockade and attacks on shipping.",
+    "source": "https://en.wikipedia.org/wiki/2026_Iran_war"
   }
 ]

@@ -25,7 +25,7 @@ Counts come from `python3 scripts/check_events.py` (run from the repo root); upd
 | Finland | 35 | 1249 to 2024 | seeded | |
 | Israel | 47 | 1000 BCE to 2026 | seeded | Includes Jewish history outside the land (expulsions, emancipation, the Holocaust). Biblical dates are marked traditional. |
 | Italy | 47 | 753 BCE to 2026 | seeded | Rome, Venice and united Italy. Charlemagne's coronation (800) is in the Germany file, Lepanto in the Turkey file. |
-| United States | 68 | 1100 to 2026 | seeded | Little on the West after 1848. |
+| United States | 70 | 1100 to 2026 | seeded | Little on the West after 1848. |
 | United Kingdom | 54 | 43 to 2026 | seeded | Some Scotland and Wales since 2026-10-16; little on Ireland or the empire (the East India Company and Plassey are in the India file). |
 | France | 44 | 52 BCE to 2025 | seeded | Waterloo is in the United Kingdom file, Borodino in the Russia file. |
 | Korea | 44 | 2333 BCE to 2026 | seeded | Both Koreas after 1948. Thin on the Three Kingdoms. |
@@ -35,7 +35,7 @@ Counts come from `python3 scripts/check_events.py` (run from the repo root); upd
 | Netherlands | 30 | 1568 to 2026 | seeded | Nothing before the revolt against Spain. |
 | Greece | 36 | 1600 BCE to 2024 | seeded | Includes the Byzantine centuries; 1204 is in the Italy file and 1453 in the Turkey file. |
 | Egypt | 31 | 3100 BCE to 2022 | seeded | The 1973 war and the peace with Israel are in the Israel file. |
-| Iran | 34 | 550 BCE to 2026 | seeded | Chaldiran (1514) is in the Turkey file. |
+| Iran | 38 | 550 BCE to 2026 | seeded | Chaldiran (1514) is in the Turkey file. |
 | Taiwan | 30 | 1624 to 2025 | seeded | Nothing before the Dutch. Dates checked against the source page's text by script. |
 | Mexico | 32 | 1200 BCE to 2026 | seeded | Thin on the Maya and on the colonial centuries. San Jacinto (1836) and the fall of Mexico City (1847) are here, not in the United States file. |
 | Brazil | 27 | 1532 to 2026 | seeded | Nothing before the Portuguese settlement. Cabral's landing (1500) is in the Portugal file. |
@@ -52,7 +52,7 @@ Counts come from `python3 scripts/check_events.py` (run from the repo root); upd
 | Ukraine | 37 | 882 to 2026 | seeded | The baptism of Rus' (988), the sack of Kyiv (1240), Pereiaslav (1654), Chernobyl and the annexation of Crimea (2014) are in the Russia file. The Holodomor is here; the Russia file has the wider Soviet famine. The 2022 invasion is here; the claimed annexations (2022) are in the Russia file. |
 | Hungary | 34 | 895 to 2026 | seeded | Lechfeld (955) is in the Germany file, Mohács (1526) and Karlowitz (1699) in the Turkey file, the Compromise of 1867 in the Austria file. |
 | Czechia | 36 | 863 to 2025 | seeded | The Defenestration of 1618 and the Munich Agreement are in the Germany file; Austerlitz and Königgrätz in the Austria file. Czechoslovak events are here, so Slovakia is not yet covered on its own. |
-| Denmark | 35 | 965 to 2024 | seeded | The Kalmar Union, the Stockholm Bloodbath, Roskilde (1658) and Kiel (1814) are in the Sweden file. Includes Greenland. |
+| Denmark | 36 | 965 to 2026 | seeded | The Kalmar Union, the Stockholm Bloodbath, Roskilde (1658) and Kiel (1814) are in the Sweden file. Includes Greenland. |
 | Norway | 33 | 872 to 2022 | seeded | Kiel (1814) and the end of the union (1905) are in the Sweden file; the Oslo Accords in the Israel file. |
 | Thailand | 36 | 1238 to 2026 | seeded | Nothing before Sukhothai (Dvaravati, the Khmer period). |
 | Philippines | 34 | 900 to 2026 | seeded | The Treaty of Paris (1898) is in the Spain file. Thin before 1521. |

@@ -465,5 +465,18 @@
     "importance": 3,
     "description": "Fire destroys much of the 17th-century stock exchange and its dragon-tail spire.",
     "source": "https://en.wikipedia.org/wiki/Børsen_fire"
+  },
+  {
+    "id": "denmark-2026-arctic-security-agreement-with-the-united-states",
+    "title": "Arctic security agreement with the United States",
+    "date": "22 Sep 2026",
+    "year-from": 2026,
+    "place": "Copenhagen",
+    "lat": 55.676,
+    "lon": 12.568,
+    "country": "Denmark",
+    "importance": 2,
+    "description": "After months of threats by Trump to acquire Greenland, Denmark, Greenland and the United States sign an agreement to strengthen Arctic and North Atlantic security.",
+    "source": "https://en.wikipedia.org/wiki/2026"
   }
 ]
