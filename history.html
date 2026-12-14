@@ -72,21 +72,6 @@
             </p>
         </section>
 
-        <section>
-            <div class="section-title">Events</div>
-            <p class="credit">
-                Recent events are summarized from news reports and Wikipedia. Listing an event here does not mean I approve or disapprove of it; it is only a record of what happened.
-            </p>
-            <div class="event-controls">
-                <select id="countryFilter" aria-label="Country">
-                    <option value="">All events</option>
-                </select>
-                <small id="eventCount"></small>
-                <button type="button" id="prevEvent">← Earlier</button>
-                <button type="button" id="nextEvent">Later →</button>
-            </div>
-            <ul id="eventList"></ul>
-        </section>
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -470,7 +455,6 @@
             const all = filteredEvents();
             const current = all.filter(ev => inPeriod(ev, currentIndex));
 
-            drawEventList(current, all.length);
             drawMapNote(current);
         }
 
@@ -663,65 +647,6 @@
                 g.append('circle').attr('class', 'ring').attr('cx', cx).attr('cy', cy).attr('r', R).attr('opacity', 0.6);
             }
         }
-
-        // The list shows what is on the map for the current stop.
-        function drawEventList(current, total) {
-            document.getElementById('eventCount').textContent =
-                `${current.length} in this period · ${total} in total`;
-            const list = document.getElementById('eventList');
-            list.textContent = '';
-            if (current.length === 0) {
-                const li = document.createElement('li');
-                li.className = 'empty';
-                li.textContent = total ? 'No events in this period. Use Earlier and Later to jump to one.' : 'No events yet.';
-                list.appendChild(li);
-                return;
-            }
-            for (const ev of current) {
-                const li = document.createElement('li');
-                if (selectedIds.has(ev.id)) li.className = 'selected';
-                const when = document.createElement('span');
-                when.className = 'when';
-                when.textContent = [whenText(ev), ev.place, ev.country].filter(Boolean).join(' · ');
-                li.appendChild(when);
-                const title = document.createElement(ev.link ? 'a' : 'span');
-                title.textContent = ev.title;
-                if (ev.link) title.href = ev.link;
-                li.appendChild(title);
-                const source = document.createElement('a');
-                source.className = 'source';
-                source.href = ev.source;
-                source.target = '_blank';
-                source.rel = 'noopener noreferrer';
-                source.textContent = 'source';
-                li.appendChild(source);
-                const p = document.createElement('p');
-                p.textContent = ev.description;
-                li.appendChild(p);
-                if (ev.uncertainty) {
-                    const u = document.createElement('p');
-                    u.className = 'uncertainty';
-                    u.textContent = ev.uncertainty;
-                    li.appendChild(u);
-                }
-                list.appendChild(li);
-            }
-        }
-
-        // Jump to the nearest earlier or later stop that has an event.
-        function jumpToEvent(direction) {
-            const stops = [...new Set(filteredEvents().map(ev => indexForYear(ev['year-from'])))].sort((a, b) => a - b);
-            const target = direction > 0 ? stops.find(i => i > currentIndex) : stops.filter(i => i < currentIndex).pop();
-            if (target === undefined) return;
-            setPlaying(false);
-            showIndex(target);
-        }
-        document.getElementById('prevEvent').addEventListener('click', () => jumpToEvent(-1));
-        document.getElementById('nextEvent').addEventListener('click', () => jumpToEvent(1));
-        document.getElementById('countryFilter').addEventListener('change', e => {
-            countryFilter = e.target.value;
-            drawEvents();
-        });
 
         // Clicking a country zooms in on it and lists its events beside it.
         // The selection is kept by name, because the shapes change from year
@@ -1082,11 +1007,6 @@
                     ev.country = ev.scope;
                 }
                 events = [...list].sort((a, b) => a['year-from'] - b['year-from']);
-                const select = document.getElementById('countryFilter');
-                const names = kind => [...new Set(events.filter(ev => !!ev.deep === kind).map(ev => ev.country))];
-                for (const country of [...names(true), ...names(false).sort()]) {
-                    select.appendChild(new Option(country, country));
-                }
                 drawEvents();
                 refreshCountry();
             });
