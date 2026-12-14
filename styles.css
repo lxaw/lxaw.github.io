@@ -1520,6 +1520,31 @@ html:lang(ja) body {
     line-height: 1.65;
 }
 
+.page-gineiden .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    align-items: baseline;
+    padding: 4px 8px;
+}
+
+.page-gineiden .row p {
+    margin: 6px 0;
+}
+
+.page-gineiden .source {
+    margin-top: 32px;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+@media (max-width: 640px) {
+    .page-gineiden .row {
+        grid-template-columns: 1fr;
+        padding: 8px 0;
+    }
+}
+
 /* ---- rumi: full section, Persian beside English ---- */
 .page-rumi .poem {
     margin-top: 40px;
