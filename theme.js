@@ -72,5 +72,11 @@
       var path = links[i].pathname.replace(/index\.html$/, '');
       if (path === here) links[i].classList.add('active');
     }
+
+    // Disclaimer, fixed to the bottom right of every page
+    var note = document.createElement('p');
+    note.className = 'site-disclaimer';
+    note.textContent = 'This is a personal site. Its contents reflect my own views only, not those of anyone else.';
+    document.body.appendChild(note);
   });
 })();
