@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 691 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 691 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 693 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 693 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,24 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2610.12570" target="_blank" rel="noopener noreferrer">Contextual Correction of Parallel Drafts for Speculative Decoding</a></td>
+                <td>Roy Eisenstadt et al</td>
+                <td>2026</td>
+                <td>speculative decoding, parallel drafting, diffusion language models, contextual correction, inference efficiency</td>
+                <td>Arxiv</td>
+                <td>Parallel speculative drafters predict several future positions at once, but each position lacks the identities of the tokens selected before it. DCOCO treats the resulting inconsistencies as a candidate-selection problem: the desired continuation may already be present among each position&#x27;s leading alternatives. Starting from one DFlash pass, it combines candidate embeddings, draft hidden states, and logits in a small shared network that scores every transition between candidates at adjacent positions in parallel. A lightweight left-to-right walk then keeps the first position&#x27;s top prediction and selects each successor using the chosen predecessor&#x27;s transition scores. This prefix-first rule reflects verification&#x27;s stopping behavior: improving a later token matters only when every earlier proposal survives. Training freezes the drafter and emphasizes earlier transitions, masking examples whose verifier-selected tokens are absent from the retained candidates. Standard target-model verification preserves the target distribution, including a point-mass proposal treatment for stochastic decoding. The method adds no drafter pass, but it can only reselect retained candidates, models adjacent interactions, and still requires a sequential selection walk after parallel scoring.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2612.11878v1" target="_blank" rel="noopener noreferrer">PRQ: Vector Quantization with Pseudo-Random Implicit Codebooks</a></td>
+                <td>Marina Neseem et al</td>
+                <td>2026</td>
+                <td>vector quantization, low-bit quantization, model compression, implicit codebooks, inference efficiency</td>
+                <td>Arxiv</td>
+                <td>PRQ compresses groups of language-model weights by storing a short seed instead of an index into an explicitly stored vector codebook. A linear congruential generator expands each seed into packed FP4 values directly in GPU registers, and a shared microscale restores the block&#x27;s magnitude. This removes codebook storage and lookups while producing operands that FP4 tensor cores can consume. Encoding searches for the seed whose generated vector is nearest to the normalized weights; exhaustive search suits offline compression, while a clustered index reduces search work when quantization must run repeatedly during distillation. The theoretical motivation is that increasing vector dimension can compensate for using random rather than carefully structured codebooks, with a dimension-doubling result under isotropic Gaussian and high-rate assumptions. The paper also analyzes the choice of FP4 element distribution and fuses seed expansion into matrix multiplication. Its practical tradeoffs include scale-storage overhead, the cost of nearest-codeword search during encoding, and reliance on quantization-aware distillation for the most aggressive compression. The hardware implementation targets native FP4 inference, and the theory&#x27;s assumptions limit how directly its guarantees apply to real weight distributions.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/2403.19887" target="_blank" rel="noopener noreferrer">Jamba: A Hybrid Transformer-Mamba Language Model</a></td>

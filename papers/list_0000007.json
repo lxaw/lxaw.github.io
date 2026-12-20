@@ -817,5 +817,23 @@
     "venue": "Arxiv",
     "description": "Jamba builds a decoder by interleaving grouped-query attention with Mamba state space layers and replacing selected feed-forward networks with sparsely routed experts. The two choices address different constraints. Mamba layers summarize prior tokens in a fixed-size recurrent state, so only the attention layers need a growing key-value cache. Sparse routing increases the number of available parameters while controlling how many each token activates. The released design puts one attention layer in each eight-layer block and uses expert routing in every other feed-forward layer, but the architecture exposes both frequencies as design choices. The authors use few-shot answer formatting to motivate keeping some attention and present an example of an attention head reading labels from earlier demonstrations. They frame the connection to induction heads as a hypothesis. The paper also describes adding RMS normalization inside the Mamba layers after tracing large-scale training spikes to their activations. Jamba omits explicit position encodings, with the ordered recurrence offered as a possible source of positional information.",
     "link": "https://arxiv.org/pdf/2403.19887"
+  },
+  {
+    "title": "PRQ: Vector Quantization with Pseudo-Random Implicit Codebooks",
+    "author": "Marina Neseem et al",
+    "year": "2026",
+    "topic": "vector quantization, low-bit quantization, model compression, implicit codebooks, inference efficiency",
+    "venue": "Arxiv",
+    "description": "PRQ compresses groups of language-model weights by storing a short seed instead of an index into an explicitly stored vector codebook. A linear congruential generator expands each seed into packed FP4 values directly in GPU registers, and a shared microscale restores the block's magnitude. This removes codebook storage and lookups while producing operands that FP4 tensor cores can consume. Encoding searches for the seed whose generated vector is nearest to the normalized weights; exhaustive search suits offline compression, while a clustered index reduces search work when quantization must run repeatedly during distillation. The theoretical motivation is that increasing vector dimension can compensate for using random rather than carefully structured codebooks, with a dimension-doubling result under isotropic Gaussian and high-rate assumptions. The paper also analyzes the choice of FP4 element distribution and fuses seed expansion into matrix multiplication. Its practical tradeoffs include scale-storage overhead, the cost of nearest-codeword search during encoding, and reliance on quantization-aware distillation for the most aggressive compression. The hardware implementation targets native FP4 inference, and the theory's assumptions limit how directly its guarantees apply to real weight distributions.",
+    "link": "https://arxiv.org/pdf/2612.11878v1"
+  },
+  {
+    "title": "Contextual Correction of Parallel Drafts for Speculative Decoding",
+    "author": "Roy Eisenstadt et al",
+    "year": "2026",
+    "topic": "speculative decoding, parallel drafting, diffusion language models, contextual correction, inference efficiency",
+    "venue": "Arxiv",
+    "description": "Parallel speculative drafters predict several future positions at once, but each position lacks the identities of the tokens selected before it. DCOCO treats the resulting inconsistencies as a candidate-selection problem: the desired continuation may already be present among each position's leading alternatives. Starting from one DFlash pass, it combines candidate embeddings, draft hidden states, and logits in a small shared network that scores every transition between candidates at adjacent positions in parallel. A lightweight left-to-right walk then keeps the first position's top prediction and selects each successor using the chosen predecessor's transition scores. This prefix-first rule reflects verification's stopping behavior: improving a later token matters only when every earlier proposal survives. Training freezes the drafter and emphasizes earlier transitions, masking examples whose verifier-selected tokens are absent from the retained candidates. Standard target-model verification preserves the target distribution, including a point-mass proposal treatment for stochastic decoding. The method adds no drafter pass, but it can only reselect retained candidates, models adjacent interactions, and still requires a sequential selection walk after parallel scoring.",
+    "link": "https://arxiv.org/pdf/2610.12570"
   }
 ]

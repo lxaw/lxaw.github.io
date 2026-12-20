@@ -34,6 +34,12 @@
 
   function render(btn) {
     var dark = current() === 'dark';
+    // Let <picture> follow the system until the visitor chooses a theme.
+    var darkPhoto = document.querySelector('.profile-photo source');
+    if (darkPhoto && root.hasAttribute('data-theme')) {
+      darkPhoto.media = dark ? 'all' : 'not all';
+    }
+
     // Show the icon for the mode you'd switch to
     btn.innerHTML = dark ? SUN : MOON;
     var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
