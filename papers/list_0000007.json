@@ -835,5 +835,68 @@
     "venue": "Arxiv",
     "description": "Parallel speculative drafters predict several future positions at once, but each position lacks the identities of the tokens selected before it. DCOCO treats the resulting inconsistencies as a candidate-selection problem: the desired continuation may already be present among each position's leading alternatives. Starting from one DFlash pass, it combines candidate embeddings, draft hidden states, and logits in a small shared network that scores every transition between candidates at adjacent positions in parallel. A lightweight left-to-right walk then keeps the first position's top prediction and selects each successor using the chosen predecessor's transition scores. This prefix-first rule reflects verification's stopping behavior: improving a later token matters only when every earlier proposal survives. Training freezes the drafter and emphasizes earlier transitions, masking examples whose verifier-selected tokens are absent from the retained candidates. Standard target-model verification preserves the target distribution, including a point-mass proposal treatment for stochastic decoding. The method adds no drafter pass, but it can only reselect retained candidates, models adjacent interactions, and still requires a sequential selection walk after parallel scoring.",
     "link": "https://arxiv.org/pdf/2610.12570"
+  },
+  {
+    "title": "Sample the Order, Not the Token: Test-Time Scaling for Masked Diffusion Language Models",
+    "author": "Maryam Hashemzadeh et al",
+    "year": "2026",
+    "topic": "diffusion language models, test-time scaling, unmasking order, self-consistency, GRPO",
+    "venue": "Arxiv",
+    "description": "Order-Space Exploration asks whether masked diffusion models should obtain diverse reasoning trajectories by changing the order of generation rather than raising token temperature. The authors trace deterministic behavior in existing samplers to confidence ties and their positional tie-breaking, and show how temperature changes can instead prioritize end-of-text positions. Their sampler perturbs the existing position ranking with a Plackett-Luce distribution while retaining the model's token sampling rule. Multiple trajectories are combined by voting over canonicalized answers. The theoretical motivation is order consistency: if every conditional belongs to one joint distribution, changing a single-token unmasking order preserves that distribution. Real models need not satisfy this condition, and simultaneous independent commits introduce another approximation. The same order perturbation supplies varied student rollouts for GRPO without changing the token policy at each visited canvas. The method depends on the deployed sampler and has less room to help when its default outputs are already diverse; the exactness argument should not be read as a general guarantee for practical diffusion decoding.",
+    "link": "https://arxiv.org/pdf/2612.30508"
+  },
+  {
+    "title": "DiffAR: Intra-Block Autoregressive Decoding for Efficient Diffusion Language Models",
+    "author": "Peng Xu et al",
+    "year": "2026",
+    "topic": "diffusion language models, autoregressive decoding, hybrid architectures, block decoding, training objectives",
+    "venue": "Arxiv",
+    "description": "DiffAR separates the computation that represents a masked block from the computation that emits its tokens. A bidirectional encoder processes masked block positions in parallel, while a causal decoder generates the block left to right using encoder representations and cached decoder states. This avoids treating simultaneously emitted tokens as conditionally independent. Training pairs masked denoising with exact next-token supervision through clean and noisy streams, addressing the additional burden of learning many generation orders with a finite model. At inference, the same checkpoint can refresh encoder representations once per block or more frequently, making refresh stride a compute allocation choice. The architecture therefore amortizes part of the network across tokens while keeping emission autoregressive. Its exact factorization describes its own conditional model rather than equivalence to a separately trained AR baseline. The encoder-decoder depth split is fixed during training, and changing block shapes or extrapolating context length introduces additional modeling and implementation considerations. Timing evidence is tied to the evaluated GPU and greedy decoding setup.",
+    "link": "https://arxiv.org/pdf/2612.30417"
+  },
+  {
+    "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
+    "author": "Yong Liu et al",
+    "year": "2026",
+    "topic": "hybrid architectures, diffusion language models, self-speculative decoding, low-rank adaptation, frozen backbones",
+    "venue": "Arxiv",
+    "description": "TriAD adds diffusion generation and self-speculation to a frozen autoregressive backbone using switchable low-rank updates and separate normalization parameters. Disabling adaptation selects the original weights and causal execution, preserving the pretrained AR path. A shallow adapted path skips early layers and selected feed-forward blocks, reads the full-depth AR prefix cache, and proposes multiple tokens for full-model verification. Training first uses response supervision and then distills the verifier on prefixes produced by the drafter itself. Standalone diffusion extends adaptation to the remaining layers and commits denoised windows without AR acceptance tests. These modes share one persistent context cache, with temporary states discarded for rejected proposals. The paper distinguishes compressing an existing AR-to-diffusion weight difference from training low-rank adaptation to recover useful behavior. Greedy self-speculative verification reproduces the original AR token sequence, whereas standalone diffusion has a different generation procedure. The demonstrated design is tied to a particular backbone and shallow-path configuration, and its single-request efficiency evidence does not establish general serving performance.",
+    "link": "https://arxiv.org/pdf/2612.29567"
+  },
+  {
+    "title": "When One Sequence Stops: Stopping Semantics and Batched Expert Computation in Diffusion Language Model Serving",
+    "author": "Tugrahan Karakadioglu",
+    "year": "2026",
+    "topic": "diffusion language models, reproducibility, mixture of experts, stopping semantics, batched inference",
+    "venue": "Arxiv",
+    "description": "This study shows that stopping policy is part of a diffusion serving implementation's observable behavior. A completed sequence can be frozen or allowed to evolve while other batch members continue, and those choices can change its peers' outputs even when their prompts stay fixed. The proposed mechanism is indirect: changed tokens alter expert routing and the row counts of expert matrix operations, whose numerical results can depend on execution shape. Fixed-height expert products provide a controlled intervention while leaving attention and normalization unchanged. Separate experiments examine shared stopping rules, peer replacement, HTTP serving, and schedulers that refill or compact active rows. The central lesson is that reproducing a fixed-batch reference and reproducing solo execution are different requirements. Identical accuracy totals can also hide changed numerical answers or stopping steps. The causal evidence is specific to the tested runtimes and checkpoints; some diffusion HTTP experiments cannot isolate peer effects because internal randomness was not matched, and fixed-shape execution itself can change baseline answers and incur overhead.",
+    "link": "https://arxiv.org/pdf/2612.29041"
+  },
+  {
+    "title": "Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models",
+    "author": "Van-Hoan Trinh et al",
+    "year": "2026",
+    "topic": "block diffusion, mixture of experts, routing, inference scheduling, memory bandwidth",
+    "venue": "Arxiv",
+    "description": "Phase-MoE addresses the large union of experts activated when a block diffusion model denoises many tokens and requests together. It trains phase-dependent routing biases, where phase is the number of masked positions remaining in a block. A soft shaping stage encourages phase specialization and overlap between neighboring phases before hard pruning restricts each active phase to a candidate expert pool. Tokens still route according to content within that pool, giving a bound on distinct experts for requests sharing a phase. Fully revealed blocks retain access to all experts because prefill and context commitment have different compute characteristics. At inference, a scheduler groups requests with nearby phases to exploit overlapping pools and uses a waiting threshold to mitigate starvation. The contribution couples a training-time routing constraint with the batching policy needed to realize its memory-traffic benefit. It requires retraining or continued training, constrains routing flexibility, and bounds expert use most tightly for phase-aligned batches; mixed-phase traffic depends on the union of their pools and scheduling opportunities.",
+    "link": "https://arxiv.org/pdf/2612.27657"
+  },
+  {
+    "title": "Fast Block Diffusion Training via Multi-Mask Context Sharing",
+    "author": "Tengyu Pan et al",
+    "year": "2026",
+    "topic": "block diffusion, efficient training, multi-mask training, context sharing, attention masks",
+    "venue": "Arxiv",
+    "description": "Multi-Mask Training reduces repeated clean-context computation in block diffusion training. Several corrupted versions of one sequence share a single representation of its clean prefix blocks. A structured attention mask lets each noisy view read preceding clean blocks and its own current noisy block while preventing information leakage between corrupted views. Their denoising losses are averaged, so the model learns from several noise patterns without separately encoding the same context for each one. Complementary mask pairs extend this construction so that their prediction targets jointly cover the tokens while reusing the clean stream. The paper derives computational costs using the effective attention context and distinguishes token processing from the attention work induced by the training mask. The main idea concerns organizing an existing denoising objective efficiently rather than changing the inference sampler. Practical value depends on the number of views, sequence and block lengths, and the implementation of structured attention. Multiple masks remain correlated through shared text, and additional noisy views still require their own representations and denoising computation.",
+    "link": "https://arxiv.org/pdf/2612.26899"
+  },
+  {
+    "title": "Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models",
+    "author": "Tal Oved et al",
+    "year": "2026",
+    "topic": "code repair, diffusion language models, infilling, test-time computation, self-play",
+    "venue": "Arxiv",
+    "description": "Remask to Repair treats a failing program as a candidate for small edits before paying for a whole-function rewrite. It masks each line to estimate how unlikely that line is in context, ranks suspicious lines, and fills them individually. A diffusion filler uses an overallocated canvas with removable end tokens, allowing different replacement lengths without searching over separate fixed lengths. Candidates are checked against visible tests, and rewriting is the fallback when local attempts fail. A self-play adapter specializes the filler on bugs generated by its own backbone, while whole-function generation uses the original model because edit specialization can hurt rewriting. The paper separates the visible-test selection rule from hidden-test evaluation and gives a simple decomposition of when edit-first repair improves correctness and expected cost. The policy can also use autoregressive infilling. Its strengths depend on localized bugs and informative tests; accepted edits can overfit visible cases, nonlocal failures need broader changes, and token remasking can be especially suitable for narrow mutation benchmarks.",
+    "link": "https://arxiv.org/pdf/2612.26721"
   }
 ]

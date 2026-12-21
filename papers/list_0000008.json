@@ -1,0 +1,209 @@
+[
+  {
+    "title": "Auxiliary Tasks for Mitigating Shortcut Learning in Autoregressive and Diffusion Language Models",
+    "author": "Demian Pavlyshenko et al",
+    "year": "2026",
+    "topic": "shortcut learning, auxiliary supervision, diffusion language models, autoregressive models, state tracking",
+    "venue": "Arxiv",
+    "description": "This paper studies shortcut learning in small models trained from scratch on the first bAbI task. The target requires tracking each person's latest location, but copying the last mentioned location is often plausible. Two auxiliary tasks expose a constructive solution: convert the context into a graph of current person-location relations, and answer questions from that graph. These are mixed with ordinary context-question examples, while test questions provide no graph. Graph construction supplies supervision for several state facts per example, and graph-question examples isolate lookup from temporal state tracking. Both modeling paradigms share parameters across tasks, although AR generation and diffusion reconstruction present the auxiliary targets differently. The study is a controlled diagnostic of how intermediate supervision can counter a simple shortcut, rather than evidence about general reasoning at scale. Architectural differences, a single training seed, unequal update budgets, and the absence of out-of-distribution tests limit causal comparisons. The proposed explanation of learning dynamics remains a hypothesis that needs direct probing and broader tasks.",
+    "link": "https://arxiv.org/pdf/2612.26432"
+  },
+  {
+    "title": "TideCache: Training-free KV Caching for Insertion-Deletion Editing in Diffusion Language Models",
+    "author": "Dongjin Lee et al",
+    "year": "2026",
+    "topic": "diffusion language models, KV caching, variable-length generation, rotary embeddings, iterative editing",
+    "venue": "Arxiv",
+    "description": "TideCache adapts KV reuse to diffusion generation that inserts and deletes tokens. Such edits create two kinds of staleness: surviving tokens move to new positions, and bidirectional context changes their hidden representations. A survivor map tracks each current token back to the cache snapshot. Displacement correction re-rotates cached RoPE keys by their net positional shift, while values retain their existing positional treatment. The rotation exactly removes the positional discrepancy conditional on unchanged layer inputs; it does not make the cached content representations exact. Drift correction therefore recomputes windows around edit anchors and periodically refreshes the whole sequence to handle changes that local windows miss. Newly inserted or changed tokens need fresh computation. The method requires no retraining and applies to both infilling and iterative editing. Its contribution is separating a correctable geometric shift from approximation due to contextual drift. Overall cache reuse remains approximate, depends on RoPE structure and edit locality, and trades refresh frequency and window size against recomputation cost and fidelity.",
+    "link": "https://arxiv.org/pdf/2612.26137"
+  },
+  {
+    "title": "Don't Restart the Loop: Carrying State in Looped Diffusion Language Models",
+    "author": "Emmanouil Angelis et al",
+    "year": "2026",
+    "topic": "looped models, diffusion language models, recurrent state, self-conditioning, reasoning",
+    "venue": "Arxiv",
+    "description": "Looped diffusion models iterate both across denoising steps and within a shared transformer core, yet standard execution discards most computed state between steps. This paper studies two complementary ways to retain it. Horizontal carries feed previous hidden states or predicted distributions into the next step's input, adapting self-conditioning methods originally developed for nonlooped diffusion models. Vertical carries initialize the next loop from the preceding loop state rather than restarting it. The authors compare full reuse with position-dependent reuse that treats visible, masked, and newly revealed positions differently. Because the carries enter different parts of the computation, they can be combined. Controlled pretraining comparisons establish the setting before continued training adds horizontal carries; vertical reuse is then studied at inference. The contribution is examining their interaction and compute allocation across both iteration axes. The experiments cover limited scales and tasks, some large models are pretrained only once, and the preferred reuse rule varies by setting. Training carries jointly from the outset remains an open direction.",
+    "link": "https://arxiv.org/pdf/2612.24815"
+  },
+  {
+    "title": "SKETCH-AND-ACT: Rethinking Planning for Diffusion Language Agents",
+    "author": "Chengwei Zhou et al",
+    "year": "2026",
+    "topic": "diffusion language agents, planning, partial plans, evidence grounding, executable actions",
+    "venue": "Arxiv",
+    "description": "Sketch-and-Act addresses plans that commit to object identities or locations before the agent has enough evidence. Rather than relying only on editing a failed concrete plan, it creates an action sketch with typed variables and shared identifiers that preserve dependencies. A controller resolves a variable when the next executable action needs it. Role-specific adapters on one diffusion backbone generate sketches, propose search actions, bind variables from observations, and revise plans. Proposed values are checked against available evidence and propagated across repeated variable occurrences. This separates discovering an argument from deciding how actions depend on it, while retaining revision for structural errors. The motivating failure analysis distinguishes evidence that was initially available, discovered during execution, or still missing at repair time. The method depends on environment-specific action schemas, grounding checks, and exploration budgets; unresolved required variables can stop execution. Comparisons with AR planning do not isolate decoding paradigm because the backbones differ in pretraining and relevant world knowledge, and failure labels involve model-assisted annotation.",
+    "link": "https://arxiv.org/pdf/2612.21593"
+  },
+  {
+    "title": "QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding",
+    "author": "Zhi-Kai Chen et al",
+    "year": "2026",
+    "topic": "speculative decoding, exact verification, multi-candidate sampling, optimal coupling, draft trees",
+    "venue": "Arxiv",
+    "description": "QuotaAccept studies exact sequential verification when several independent draft samples propose the next token. Ordinary recursive rejection sampling can exhaust a token's target probability early, leaving later candidates little opportunity to be accepted. The method treats each token's target mass as a quota and allocates it backward across candidate checks. Its resulting thresholds decrease along the candidate order, reserving mass for later checks when that improves total branch acceptance. A residual fallback distribution supplies the probability not assigned to accepted candidates. The analysis proves optimal acceptance within the defined class of exact sequential verifiers, including rules that use the history of rejected candidates. Tree decoding applies this rule at each node, with candidates sampled independently and duplicates retained, and fresh private randomness maintains sequence-level exactness. The scope matters: the theorem concerns branch acceptance for that candidate protocol, not arbitrary correlated candidate sets, global tree construction, or end-to-end latency. Computing thresholds and distributing a finite verification budget still incur costs outside the acceptance objective.",
+    "link": "https://arxiv.org/pdf/2612.31275"
+  },
+  {
+    "title": "Frequencies Rank, Probabilities Allocate: Calibrated Draft Trees for Drafter-Free Speculative Decoding",
+    "author": "Chenyu Wang et al",
+    "year": "2026",
+    "topic": "speculative decoding, drafter-free decoding, probability calibration, retrieval, draft trees",
+    "venue": "Arxiv",
+    "description": "CalTree separates the frequency with which a retrieved token appears from the probability that verification will accept it. It keeps a drafter-free system's retrieval sources and tree allocator, but replaces heuristic edge scores with learned conditional acceptance estimates. Features summarize retrieval counts, matching orders, source overlap, recent token occurrences, long repeated suffixes, and sibling ambiguity. Target greedy generations provide labels, with cross-fold datastores preventing examples from retrieving themselves. A second training stage labels edges whose parents were actually accepted, aligning deeper estimates with the condition under which those edges matter. Lightweight logistic regression and boosted-tree variants use the same evidence. Calibrated path probabilities then guide a fixed tree budget without changing target verification. This makes candidate allocation an estimation problem rather than treating count rankings as probabilities. The method cannot allocate tokens absent from retrieval, its estimator has no statistical guarantee from the allocation bound alone, and feature extraction adds CPU work. The study focuses on greedy fixed-budget allocation, leaving sampling and latency-optimal budgets open.",
+    "link": "https://arxiv.org/pdf/2612.31111"
+  },
+  {
+    "title": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
+    "author": "Jaeyeong Park et al",
+    "year": "2026",
+    "topic": "speculative decoding, deterministic serving, adaptive inference, padding, request scheduling",
+    "venue": "Arxiv",
+    "description": "This serving system reuses padding positions in fixed-shape target invocations to verify speculative candidates. Fixed shapes support reproducible numerical execution, but underfilled batches otherwise waste verification capacity. An acceptance predictor estimates useful token progress, while a round-cost predictor models drafting and execution overhead. A controller jointly chooses batch-wide draft depth and per-request verification lengths under the available padding budget. Candidates are packed into the prescribed target shape, and request state advances only through committed prefixes. The design also coordinates numerical execution and position-dependent token selection so that changing speculative plans does not inadvertently change a request's continuation. Its central point is that filling all spare slots is not necessarily beneficial: drafting latency and declining acceptance can make shorter plans preferable. The evidence concerns a specific SGLang implementation, target model, and GPU under mixed online traffic. Reproducibility is tested across the evaluated batching and speculation configurations, and should not be treated as a proof across arbitrary kernels, hardware, sampling implementations, or deployment settings.",
+    "link": "https://arxiv.org/pdf/2612.31105"
+  },
+  {
+    "title": "Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel",
+    "author": "Wenxin Dong et al",
+    "year": "2026",
+    "topic": "speculative decoding, GPU kernels, kernel fusion, persistent kernels, inference scheduling",
+    "venue": "Arxiv",
+    "description": "Spec-MK integrates verification, acceptance decisions, draft-cache correction, and drafting into one MegaKernel launch for each speculative step. Target layers occupy fixed streaming-multiprocessor ranges, while sliced draft work uses idle windows in their schedules. Candidate chains are prepared before the current verdict; an in-kernel gate suppresses fallback drafting on a hit or executes it after a miss. Previous-step accepted features and current draft substitutes make this overlap possible despite cross-step dependencies. The host prepares possible input packets and still launches the next step after reading the verdict. The paper explicitly distinguishes one launch for a step's core computation from auxiliary packet preparation and from a single kernel spanning the entire generation loop. Its contribution combines a static instruction layout with a small set of runtime branches. Candidate misses, inaccurate substitute features, and contention for memory traffic limit overlap. The implementation targets low-latency single-request decoding; larger batches, long contexts, and additional model and GPU architectures require further validation and schedule design.",
+    "link": "https://arxiv.org/pdf/2612.30452"
+  },
+  {
+    "title": "LEAP: Zone-Aware MCTS for LLM Self-Speculative Decoding",
+    "author": "Leiquan Zheng et al",
+    "year": "2026",
+    "topic": "self-speculative decoding, Monte Carlo tree search, layer skipping, adaptive depth, training-free acceleration",
+    "venue": "Arxiv",
+    "description": "LEAP constructs a self-speculative drafter by searching over layer-group execution choices during generation. It uses the prefill pass to estimate redundancy from hidden-state transformation and changes in agreement with the final prediction. These signals define early, middle, and final zones and merge adjacent layers into groups. The search preserves foundational early groups, permits skipping middle groups, and allows selected final groups to execute again. Zone-aware Monte Carlo tree search evaluates configurations alongside speculative decoding, then fixes a configuration for the remaining continuation. Full-model verification remains responsible for committed output, so the approximation belongs to drafting rather than the target. The method avoids offline training and narrows a combinatorial layer search using prompt-specific evidence. Its effectiveness depends on how well prefill redundancy predicts later decoding and whether the request is long enough to amortize exploration. Shallow models, heavier batches, or weak zone structure can leave little optimization room, and maximizing acceptance alone is insufficient when additional draft computation increases latency.",
+    "link": "https://arxiv.org/pdf/2612.28261"
+  },
+  {
+    "title": "LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models",
+    "author": "Wenshuai Yao et al",
+    "year": "2026",
+    "topic": "looped models, self-speculative decoding, multi-token prediction, history reuse, low-rank adaptation",
+    "venue": "Arxiv",
+    "description": "LoopFlash combines shallow-loop multi-token drafting with copying continuations from a request's history. A low-rank adapter teaches early loop states to anticipate several full-depth predictions in parallel, while the frozen full-depth model remains the verifier. Before invoking learned drafting, the decoder searches for a previous occurrence of the suffix ending at the current anchor and can reuse its known continuation. Both sources extend a common candidate tree. Since a looped model shares blocks across depth, nodes at different loop stages can advance together, while only a full-depth decision determines committed tokens. The training and decoding design emphasizes consecutive prefix correctness: a good prediction after an earlier mismatch does not extend the accepted path. The contribution therefore combines learned anticipation with opportunistic reuse rather than maintaining a separate full drafter. Adapter training is required, history hits depend on repetition, and tree state and mixed-depth execution add bookkeeping. The demonstrated greedy verification behavior should be distinguished from a general stochastic sampling guarantee or arbitrary serving-scale efficiency.",
+    "link": "https://arxiv.org/pdf/2612.26350"
+  },
+  {
+    "title": "Ocyroe: Learning and Verifying Draft Trees for Long-Horizon Speculative Decoding",
+    "author": "Hui Zeng et al",
+    "year": "2026",
+    "topic": "speculative decoding, draft trees, distillation, long-context inference, attention kernels",
+    "venue": "Arxiv",
+    "description": "Ocyroe co-designs draft-tree training and verification for long reasoning traces and large contexts. A parallel base head first shortlists tokens, and a conditional head ranks branches; either pruning stage can discard a likely continuation if its scores are poorly calibrated. The method trains both heads from soft target distributions sampled across full generated trajectories and keeps supervision active throughout training. Verification then separates attention over the committed prefix from attention within the draft tree. Prefix attention needs no ancestry mask and can use a fast unmasked kernel; a compact masked suffix pass enforces tree structure. Their outputs and normalization statistics are combined with log-sum-exp merging, preserving the attention calculation. Paged concurrent serving reuses fixed-shape suffix plans while updating indices and masks. The design addresses accepted length and round latency together, since optimizing either alone can leave the other as the bottleneck. Its implementation depends on supported attention kernels and serving layouts, while finite shortlist and tree budgets still limit candidate coverage and training remains target-specific.",
+    "link": "https://arxiv.org/pdf/2612.26162"
+  },
+  {
+    "title": "ReTree: Reusing Target-Scored Branches for Training-Free Speculative Decoding to Accelerate LLM Inference",
+    "author": "Yongji Long et al",
+    "year": "2026",
+    "topic": "speculative decoding, draft trees, sibling recovery, training-free acceleration, approximate decoding",
+    "venue": "Arxiv",
+    "description": "ReTree tries to use target-scored branches that conventional tree following leaves unused after a mismatch. A recovered sibling must pass a historical frequency gate conditioned on the target-selected token, a current target probability-ratio test, and stop-token guards. The decoder then continues along that sibling's already scored descendants within the same verification budget. A forward-only calibration pass initializes mismatch statistics without updating model weights, while a separate request-local path prior influences which candidates enter the tree. The important distinction is that sibling recovery can commit a token different from the target's selection, so the method's task-level quality checks do not establish token equivalence or distributional exactness. Its contribution is a guarded policy for spending existing target computation rather than adding another draft pass. The usefulness of recovery depends on candidate availability, calibration transfer, and threshold choices. Fixed tree budgets and greedy quality evaluations delimit the evidence, and path-guided construction and recovery should be assessed separately because they change different parts of the decoding process.",
+    "link": "https://arxiv.org/pdf/2612.26034"
+  },
+  {
+    "title": "DSpruce: Shortlist-Restricted Serial Correction for Parallel Block Speculative Decoding",
+    "author": "Shiyu Nagao et al",
+    "year": "2026",
+    "topic": "speculative decoding, parallel drafting, recurrent correction, draft trees, full-vocabulary distributions",
+    "venue": "Arxiv",
+    "description": "DSpruce adds a small recurrent correction head to a parallel block drafter. One backbone pass produces independent position-wise logits and hidden states. The recurrent head summarizes the chosen intra-block prefix and adjusts logits only within each position's top-candidate shortlist, introducing causal dependence without sequential full-vocabulary projection. Tokens outside the shortlist retain their original logits rather than being masked away. Precomputed off-shortlist maxima and log-sum-exp terms therefore support exact selection and normalization for the corrected full-vocabulary proposal. The same checkpoint supports chain generation and conditional tree expansion, sharing parallel features and tail statistics across branches before target verification. Zero-initialized corrections recover the pretrained parallel proposal at the start of training. The main contribution is confining serial work to a small candidate set while preserving a well-defined vocabulary distribution. The head cannot directly increase an off-shortlist token's logit, joint training can specialize the backbone to the correction head, and masked tree verification can become unattractive at high concurrency, motivating a switch to causal chains.",
+    "link": "https://arxiv.org/pdf/2612.25909"
+  },
+  {
+    "title": "Zero Entropy Speculative Decoding",
+    "author": "Morris Yau et al",
+    "year": "2026",
+    "topic": "speculative decoding, exact sampling, shared randomness, draft trees, approximate sampling",
+    "venue": "Arxiv",
+    "description": "Zero Entropy speculation conditions draft construction on the randomness that will also select target tokens. Given a fixed random tape, the target's next draw at any prefix is prescribed rather than an unknown categorical sample. ZE transforms draft scores using that randomness and builds a finite best-first candidate tree, then follows the target's prescribed choices through it and adds a bonus token from the endpoint. The exact mode reproduces target sampling token for token under the same tape, and independent tape draws recover the target distribution. Monotone Zero Entropy uses ordinary draft probabilities for tree construction and accepts paths satisfying a weaker certificate, selecting a long admissible path to make progress. That relaxation has a different guarantee and should not be described as exact target sampling. The contribution makes explicit the role of coupling proposal construction to sampling randomness. Benefits depend on tree budget and draft alignment, and the reported implementation focuses on a particular target-drafter pair, GPU, and single-request regime.",
+    "link": "https://arxiv.org/pdf/2612.25280"
+  },
+  {
+    "title": "Merge Once, Then Distill: Rethinking When to Use Expert Weights in Multi-Teacher On-Policy Distillation",
+    "author": "Yongxian Wei et al",
+    "year": "2026",
+    "topic": "on-policy distillation, multi-teacher learning, model merging, stopping behavior, specialist consolidation",
+    "venue": "Arxiv",
+    "description": "Merge-Guided MOPD asks when specialist weights should enter multi-teacher distillation. The authors distinguish starting from an SFT model, initializing from a strong expert merge, and injecting task-vector updates during training. Their proposed recipe merges once, initializes the student from that model, and retains it as a fixed reference. A domain-specific proxy teacher combines an expert's logits with the merged model's shift relative to the shared base, aiming to preserve capabilities that a merge already possesses. Stopping correction preserves the expert's stopping probabilities and separately supervises ending reasoning, ending the response, and continuing. Selective down-weighting reduces penalties on valid alternative solutions whose sampled tokens still receive negative distillation advantages. The contribution is coordinating initialization and supervision rather than assuming experts always dominate their merged student. It requires compatible expert weights and accessible logits, domain-specific choices, and criteria for valid responses. A strong merge and the quality of the proxy reference are prerequisites rather than guaranteed outcomes of arbitrary expert collections.",
+    "link": "https://arxiv.org/pdf/2612.28478"
+  },
+  {
+    "title": "A Fusion of Minds: Multi-Teacher On-Policy Distillation across Dynamic Depth",
+    "author": "Runyang You et al",
+    "year": "2026",
+    "topic": "on-policy distillation, multi-teacher learning, intermediate supervision, dynamic depth, specialist consolidation",
+    "venue": "Arxiv",
+    "description": "Depth-MOPD distills several specialists into a student at selected intermediate layers as well as the output. Native normalization and vocabulary heads read predictions at each depth, avoiding extra trainable projection heads. For each student-generated prefix and layer, the method evaluates a local candidate set and fuses specialists according to how their proposed changes align with the preferences they acquired relative to a shared base. This permits different specialists to guide the same token at different depths. A dynamic selector allocates a fixed supervision budget using moving averages of recent layer losses, combining exploration of under-visited blocks with exploitation of persistent discrepancies. It reuses training losses instead of adding diagnostic full-vocabulary passes. The contribution treats depth as a dimension of multi-teacher transfer rather than relying solely on final predictions or assigning each token to one expert. It requires access to teacher internals and compatible readouts, and local candidate truncation limits what discrepancies are observed. Additional intermediate supervision also adds training computation despite the fixed depth budget.",
+    "link": "https://arxiv.org/pdf/2612.28238"
+  },
+  {
+    "title": "Direction-Stratified Distillation: Directional Supervision and Gradient Concentration in On-Policy Distillation",
+    "author": "Jian Xiong et al",
+    "year": "2026",
+    "topic": "on-policy distillation, token selection, gradient concentration, directional supervision, reasoning",
+    "venue": "Arxiv",
+    "description": "Direction-Stratified Distillation selects response positions for sampled-token on-policy distillation while preserving the mixture of positive and negative correction directions. A teacher-student log-probability gap determines whether a generated token should be encouraged or suppressed. Ranking all positions by absolute gap can favor negative corrections because their magnitude distribution differs from positive corrections. DSD first partitions each rollout by the sign of the gap, then retains the same fraction of the largest-magnitude positions within each partition. The original signed distillation signal is averaged over the selected set. Unselected tokens remain in later prefixes, so selection changes direct supervision rather than truncating the trajectory. The analysis distinguishes selecting response positions from restricting the vocabulary at each position. Preserving direction proportions does not make the selected gradient unbiased: within-direction ranking still changes which examples contribute. The student continues generating full responses and the teacher scores them, so sparse supervision does not eliminate rollout or teacher computation. Its retention fraction and usefulness can depend on the task and teacher-student pair.",
+    "link": "https://arxiv.org/pdf/2612.26111"
+  },
+  {
+    "title": "Same Answer, Different Lesson: Defending On-Policy Distillation via Signal Decoupling",
+    "author": "Yufan Zhou et al",
+    "year": "2026",
+    "topic": "on-policy distillation, teacher-score reliability, distribution reshaping, model protection, supervision signals",
+    "venue": "Arxiv",
+    "description": "Selective Asymmetric Supervision Reshaping examines how an exposed teacher distribution can supply different distillation lessons while preserving the teacher's top prediction. The paper shows that prediction-equivalent distributions can induce opposite local reverse-KL updates, so answer agreement alone does not certify the reliability of token-score supervision. SASR selects student-generated positions with large teacher-student log-probability gaps and reshapes positive and negative gaps with separate strengths. A constrained realization adjusts the sampled token's probability, redistributes the remaining mass proportionally, preserves the teacher's top choice, and calibrates intervention against an average KL distortion budget. The contribution separates decision fidelity from learning-signal fidelity and studies protection of a teacher against imitation. Its threat model requires access to student-dependent disagreement signals, and preserving a local top token is weaker than preserving every sampling behavior or downstream use of probabilities. The analysis concerns the specified distillation objectives and access assumptions; it does not establish a universal barrier to distillation or guarantee protection against adaptive students and alternative supervision.",
+    "link": "https://arxiv.org/pdf/2612.23878"
+  },
+  {
+    "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+    "author": "Yikang Yue et al",
+    "year": "2026",
+    "topic": "LLM serving, KV cache offloading, self-speculative decoding, long-context inference, memory management",
+    "venue": "Arxiv",
+    "description": "Coda coordinates self-speculative decoding with hierarchical KV storage for long-context serving. Drafting can use a smaller resident working set, but verification needs broader context and can create bursts of host-to-GPU traffic. A log-structured cache separates the small algorithmic pages used by attention from larger page-aligned segments used for allocation and coalesced transfers. Per-layer page tables support prefetching just the next layer while the current layer computes, recycling segments after use. A bandwidth-aware scheduler mixes requests in drafting and verification stages to spread transfers across forward passes, guided by a lightweight cost model. Background compaction creates contiguous transfer destinations while preserving compatibility with paged attention and prefix caching. The system retains full KV information and target verification rather than compressing away context, which underlies its lossless design. Its practical tradeoffs include compaction and migration overhead, finite link bandwidth, and prediction quality in the self-speculative path. Low cache capacity can still force blocking work or allocation failure, and favorable scheduling depends on workload overlap.",
+    "link": "https://arxiv.org/pdf/2612.22688"
+  },
+  {
+    "title": "Plan Before You Deploy: Simulating KV-Cache Management in LLM Serving",
+    "author": "Sheng Xiang et al",
+    "year": "2026",
+    "topic": "LLM serving, simulation, KV cache management, CUDA graphs, deployment planning",
+    "venue": "Arxiv",
+    "description": "TierSim models serving configurations by treating a KV block's lifecycle as a first-class event stream alongside request scheduling and fused computation. Allocation, reads, writes, migration, release, and reference counting carry readiness times and costs; dependency sets determine when a graph replay may proceed. The simulator combines iteration-level batching, disaggregated prefill and decoding, communication, and graph-level latency tables calibrated to a particular engine and device. An address-stability invariant distinguishes valid CUDA graph replay from cases where cache movement or graph replacement requires an eager fallback. This connects memory-management decisions to the steps that actually wait for them, rather than adding isolated transfer and operator costs afterward. The framework supports exploration of scheduling, offloading, parallelism, MoE routing, and speculation under a common timeline. It is a deployment aid rather than a substitute for measurements: profile tables depend on the engine build, hardware, and parallelism settings; device clocks and co-tenancy affect timings, and unprofiled shapes rely on approximate backends and modeling assumptions.",
+    "link": "https://arxiv.org/pdf/2612.22271"
+  },
+  {
+    "title": "Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents",
+    "author": "Nanbeige Lab et al",
+    "year": "2026",
+    "topic": "on-policy distillation, compact agents, looped models, multi-turn training, reinforcement learning",
+    "venue": "Arxiv",
+    "description": "Nanbeige4.3-3B describes a compact agent training pipeline combining supervised adaptation, on-policy distillation from a larger frozen teacher, and subsequent reinforcement learning. Distillation starts from recorded multi-turn histories and generates one fresh student assistant reply per update, rather than replaying a complete live interaction for every rollout. Data construction slices trajectories into prefixes, mixes thinking configurations, and emphasizes failure recovery, planning, summarization, and completion turns. Capability-aware sampling keeps histories where the teacher supplies useful guidance, while cached teacher reference replies support judge-based reward weighting. Token-level advantages are clipped and combined with normalized response rewards. The model uses a looped architecture, but the training report's contribution spans data selection, distillation, and agent post-training rather than isolating recurrence alone. Single-reply OPD conditions on recorded environment states, so full long-horizon interaction is learned indirectly at that stage. Dependence on teacher quality, judge preferences, curated history coverage, and later RL limits attributing final agent behavior to any one component or assuming transfer to unfamiliar tools and environments.",
+    "link": "https://arxiv.org/pdf/2612.22025"
+  },
+  {
+    "title": "Beyond Teacher Preference: Adapting On-Policy Distillation to Student Capability",
+    "author": "Ling Dai et al",
+    "year": "2026",
+    "topic": "on-policy distillation, student capability, outcome-guided supervision, uncertainty, reasoning",
+    "venue": "Arxiv",
+    "description": "SCOUT-OPD adjusts teacher preferences using the student's ability to complete a continuation successfully. It targets prefixes where student entropy is high but teacher-student divergence is low: the models are uncertain together, so ordinary distribution matching may offer little guidance. Batch-wide percentile scores allocate a limited scouting budget to these prefixes. The method forces selected teacher candidates, samples continuations from the frozen rollout student, and uses verified outcomes to reweight the teacher's candidate probabilities. Confidence intervals constrain the shift under a local risk budget, shrinking uncertain corrections toward the original teacher. Total mass on the candidate set is preserved, with the rest of the vocabulary unchanged, and a sparse correction augments ordinary reverse-KL distillation. The contribution makes targets capability-aware without replacing all teacher supervision. Its guarantees concern local continuation utility under the defined sampling and concentration assumptions, not global training improvement. Scouting adds generation cost, reliable outcome verification is needed, and a small top-candidate set can miss useful alternatives.",
+    "link": "https://arxiv.org/pdf/2612.21617"
+  },
+  {
+    "title": "Structured Category-wise Selective On-Policy Distillation",
+    "author": "Yuhan Liu et al",
+    "year": "2026",
+    "topic": "on-policy distillation, semantic categories, selective supervision, optimizer trials, reasoning",
+    "venue": "Arxiv",
+    "description": "SCS-OPD separates matching probability across semantic categories from imitating token preferences within each category. At student-visited prefixes, a rule-based grouping uses decoded token forms and WordNet relations to partition teacher-supported candidates. Category alignment drives the main update; a detached within-category residual provides optional fine-grained supervision. To decide whether that residual helps, the method runs two temporary AdamW updates from the same model and optimizer snapshot, comparing category-only training with category training plus the residual. Parameters and optimizer state are restored between trials, and only residuals that reduce the post-update category loss are retained for an auxiliary training stage. The motivation is that shared parameters couple token-level fitting to category allocation even when the losses appear separable. The contribution makes selective fine alignment an empirical optimization decision. Lexical categories approximate contextual equivalence, trials add computation, and a favorable packwise trial does not guarantee that jointly accepted residuals improve aggregate updates or held-out performance. The evidence centers on mathematical reasoning and the tested model configurations.",
+    "link": "https://arxiv.org/pdf/2612.21381"
+  }
+]
