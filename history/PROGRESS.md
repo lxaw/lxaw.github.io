@@ -52,7 +52,7 @@ Counts come from `python3 scripts/check_events.py` (run from the repo root); upd
 | Ukraine | 37 | 882 to 2026 | seeded | The baptism of Rus' (988), the sack of Kyiv (1240), Pereiaslav (1654), Chernobyl and the annexation of Crimea (2014) are in the Russia file. The Holodomor is here; the Russia file has the wider Soviet famine. The 2022 invasion is here; the claimed annexations (2022) are in the Russia file. |
 | Hungary | 34 | 895 to 2026 | seeded | Lechfeld (955) is in the Germany file, Mohács (1526) and Karlowitz (1699) in the Turkey file, the Compromise of 1867 in the Austria file. |
 | Czechia | 36 | 863 to 2025 | seeded | The Defenestration of 1618 and the Munich Agreement are in the Germany file; Austerlitz and Königgrätz in the Austria file. Czechoslovak events are here, so Slovakia is not yet covered on its own. |
-| Denmark | 36 | 965 to 2026 | seeded | The Kalmar Union, the Stockholm Bloodbath, Roskilde (1658) and Kiel (1814) are in the Sweden file. Includes Greenland. |
+| Denmark | 36 | 965 to 2026 | seeded | The Kalmar Union, the Stockholm Bloodbath, Roskilde (1658) and Kiel (1814) are in the Sweden file. Shares three events with Greenland. |
 | Norway | 33 | 872 to 2022 | seeded | Kiel (1814) and the end of the union (1905) are in the Sweden file; the Oslo Accords in the Israel file. |
 | Thailand | 36 | 1238 to 2026 | seeded | Nothing before Sukhothai (Dvaravati, the Khmer period). |
 | Philippines | 34 | 900 to 2026 | seeded | The Treaty of Paris (1898) is in the Spain file. Thin before 1521. |
@@ -150,6 +150,7 @@ Counts come from `python3 scripts/check_events.py` (run from the repo root); upd
 | Fiji | 22 | 1500 BCE to 2022 | seeded | |
 | Gabon | 20 | 1472 to 2025 | seeded | |
 | Gambia | 20 | 927 to 2021 | seeded | Senegambia (1982) is in the Senegal file. |
+| Greenland | 36 | 2500 BCE to 2026 | researched | Dates of early settlements are approximate. The mission at Kangeq (1721), home rule (1979) and the Arctic security agreement (2026) also appear here from Denmark's file. |
 | Guinea | 22 | 1725 to 2023 | seeded | |
 | Guinea-Bissau | 22 | 1446 to 2025 | seeded | |
 | Guyana | 21 | 1616 to 2023 | seeded | |
@@ -295,6 +296,8 @@ and Pearl Harbor is in `japan.json`.
   roughly a third of a country's events at level 1.
 - `source`: required. A page where the date and place can be checked.
 - `polity`: optional, the state at the time when it differs from the country.
+- `also`: optional list of other map names whose cards should include the same
+  event, such as `["Greenland"]` on Denmark's entry for home rule.
 - `link`: optional, an article on this site; the event's title becomes a link.
 
 ### Conventions
@@ -391,6 +394,8 @@ Events of the current stop that happened inside the borders are shown whatever
 country they belong to. An event whose `polity` is exactly the map's name is
 also shown on that card, alone, without bringing in the rest of its country:
 clicking Japan lists Taiwan's events under Japanese rule, not all of Taiwan's.
+Greenland's card stays open on earlier snapshots that lack a separate outline
+for the island, so its earliest events remain readable.
 
 ## Ideas, not started
 

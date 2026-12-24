@@ -56,6 +56,10 @@
             <p class="credit">
                 Borders from 1886 to 2019 are year by year, from
                 <a href="https://icr.ethz.ch/data/cshapes/">CShapes 2.0</a> (ETH Zurich, CC BY-NC-SA 4.0, simplified).
+                From July 1989, the first snapshot after the
+                <a href="https://en.wikipedia.org/wiki/Palestinian_Declaration_of_Independence">1988 declaration of independence</a>,
+                this map shows <a href="?country=Palestine">Palestine</a> using the pre-June 1967 outlines
+                of the West Bank and Gaza Strip.
                 CShapes ends in 2019, so the years 2020 to 2026 keep the 2019 borders; changes since then, such as
                 Russia's claimed annexations in Ukraine in 2022, are not drawn.
                 Earlier borders are approximate snapshots from
@@ -66,7 +70,7 @@
                 today's world each piece of land belongs to; geological periods follow
                 the International Chronostratigraphic Chart. Earlier still there is no map to draw: the time bar
                 runs back to the Big Bang, and those stops show a schematic illustration, not to scale, with the
-                events of each stretch beside it. Greenland, which CShapes leaves out, is added from
+                events of each stretch beside it. <a href="?country=Greenland">Greenland</a>, which CShapes leaves out, is added from
                 <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).
                 Click a country to zoom in on it and see its events; scroll or pinch to zoom, drag to pan.
             </p>
@@ -165,7 +169,8 @@
         // country's events happened inside the clicked borders. Map names that
         // none of those catch are listed here.
         const COUNTRY_ALIASES = {
-            Germany: ['German Federal Republic', 'German Democratic Republic']
+            Germany: ['German Federal Republic', 'German Democratic Republic'],
+            Palestine: ['West Bank', 'Gaza']
         };
 
         const W = 960, H = 500;
@@ -241,7 +246,8 @@
                     best.set(name, { name, area: anchor.area, at: anchor.at });
                 }
             }
-            return [...best.values()].filter(d => isFinite(d.at[0])).sort((a, b) => b.area - a.area).slice(0, 150);
+            // Small countries such as Palestine become legible at high zoom.
+            return [...best.values()].filter(d => isFinite(d.at[0])).sort((a, b) => b.area - a.area);
         }
 
         let zoomK = 1;
@@ -351,6 +357,35 @@
             }).catch(err => { landLoaded = false; console.error(err); });
         }
 
+        // The later CShapes outline for Israel includes both territories.
+        // Reverse their rings so merge cancels the shared outer edges and
+        // leaves a single, unambiguous click target at each location.
+        function addModernPalestine(topo, shapes, features) {
+            const declaration = 19881115;
+            const i = shapes.findIndex(({ properties: p }) =>
+                p.n === 'Israel' && p.s <= declaration && p.e >= declaration);
+            const parts = shapes.filter(({ properties: p }) =>
+                (p.n === 'West Bank' || p.n === 'Gaza') && p.e === 19670609);
+            if (i < 0 || parts.length !== 2) return;
+
+            const reversed = parts.map(part => ({
+                type: 'Polygon',
+                arcs: part.arcs.map(ring => ring.slice().reverse().map(arc => ~arc))
+            }));
+            const period = { s: declaration, e: features[i].properties.e };
+            // This is a display cutoff, not a change to the CShapes border dates.
+            features[i].displayUntil = declaration;
+            features.push({
+                type: 'Feature',
+                properties: { n: 'Israel', ...period },
+                geometry: topojson.merge(topo, [shapes[i], ...reversed])
+            }, {
+                type: 'Feature',
+                properties: { n: 'Palestine', ...period, regions: 'West Bank and Gaza Strip' },
+                geometry: topojson.merge(topo, parts)
+            });
+        }
+
         // The dated borders are one file, fetched the first time a modern year is shown.
         let cshapes;
         function loadCShapes() {
@@ -359,8 +394,10 @@
                     if (!r.ok) throw new Error(`Failed to load ${CSHAPES_PATH}: ${r.status}`);
                     return r.json();
                 }).then(async topo => {
-                    const features = topojson.feature(topo, Object.values(topo.objects)[0]).features;
+                    const collection = topo.objects.cshapes;
+                    const features = topojson.feature(topo, collection).features;
                     features.forEach(f => { f.properties.dated = true; });
+                    addModernPalestine(topo, collection.geometries, features);
                     const extra = await fetch(GREENLAND_PATH).then(r => r.json())
                         .then(t => topojson.feature(t, Object.values(t.objects)[0]).features)
                         .catch(err => { console.error(err); return []; });
@@ -383,7 +420,8 @@
             if (year < CSHAPES_FROM) return loadSnapshot(year);
             const day = Math.min(year, CSHAPES_DATA_TO) * 10000 + 701;
             return loadCShapes().then(features => ({
-                features: features.filter(f => f.properties.s <= day && day <= f.properties.e)
+                features: features.filter(f => f.properties.s <= day && day <= f.properties.e
+                    && (!f.displayUntil || day < f.displayUntil))
             }));
         }
 
@@ -699,11 +737,12 @@
 
         function drawCountryCard(name, selection) {
             const nodes = selection.nodes();
-            const feature = selection.datum();
+            const feature = selection.empty() ? null : selection.datum();
             const countries = countriesFor(name, nodes);
             // An event whose polity is this map name belongs here even when the
             // rest of its country does not (Taiwan's years under Japan).
-            const belongs = ev => !ev.deep && (countries.includes(ev.country) || ev.polity === name);
+            const belongs = ev => !ev.deep && (countries.includes(ev.country) || ev.polity === name
+                || ev.also?.includes(name));
             const here = events.filter(ev => !ev.deep && inPeriod(ev, currentIndex)
                 && (belongs(ev) || containsEvent(nodes, ev)));
             const others = events.filter(ev => belongs(ev) && !inPeriod(ev, currentIndex));
@@ -721,8 +760,10 @@
             h2.textContent = name;
             card.appendChild(h2);
             const meta = [];
-            if (ownerOf(feature) !== name) meta.push(`Under ${ownerOf(feature)}`);
-            if (feature.properties.dated) {
+            if (!feature) meta.push('No separate outline in this snapshot.');
+            if (feature?.properties.regions) meta.push(feature.properties.regions);
+            if (feature && ownerOf(feature) !== name) meta.push(`Under ${ownerOf(feature)}`);
+            if (feature?.properties.dated) {
                 const { s, e } = feature.properties;
                 const from = Math.floor(s / 10000) === CSHAPES_FROM && s % 10000 === 101 ? `${CSHAPES_FROM} or earlier` : formatDay(s);
                 const to = Math.floor(e / 10000) === CSHAPES_DATA_TO ? `${CSHAPES_DATA_TO} or later` : formatDay(e);
@@ -808,7 +849,10 @@
         // Re-applies the selection to whatever shapes are on the map now.
         function refreshCountry() {
             let selection = selectedCountry ? politiesNamed(selectedCountry) : null;
-            if (selection && selection.empty() && selectedPoint) {
+            // Older maps often leave Greenland unnamed or group it with other
+            // lands. Keep its timeline open without changing those borders.
+            const keepIsland = selectedCountry === 'Greenland' && !isDeep(YEARS[currentIndex]);
+            if (selection && selection.empty() && selectedPoint && !keepIsland) {
                 // No country of that name in this year ("Japan" is "Imperial
                 // Japan" in 1880): follow whoever holds the same spot.
                 const holder = d3.select('#polities').selectAll('path.named')
@@ -818,15 +862,15 @@
                     selection = politiesNamed(selectedCountry);
                 }
             }
-            if (!selection || selection.empty()) {
+            const mapped = selection && !selection.empty();
+            d3.select('#polities').classed('has-selection', mapped)
+                .selectAll('path').classed('selected', f => mapped && nameOf(f) === selectedCountry);
+            if (!mapped && !keepIsland) {
                 selectedCountry = null;
                 selectedPoint = null;
-                d3.select('#polities').classed('has-selection', false).selectAll('path').classed('selected', false);
                 card.hidden = true;
                 return;
             }
-            d3.select('#polities').classed('has-selection', true)
-                .selectAll('path').classed('selected', f => nameOf(f) === selectedCountry);
             drawCountryCard(selectedCountry, selection);
         }
 
@@ -865,6 +909,10 @@
                 if (currentIndex !== i) return;
                 selectedIds = new Set([ev.id]);
                 drawEvents();
+                // Bring the event into view after jumping from a long list.
+                card.scrollTop = 0;
+                // Keep the island in view for coastal sites and shared events.
+                if (selectedCountry === 'Greenland') return;
                 const holder = d3.select('#polities').selectAll('path.named')
                     .filter(function () { return containsEvent([this], ev); });
                 if (!holder.empty()) selectCountry(nameOf(holder.datum()));
@@ -1013,7 +1061,13 @@
 
         // history.html#1920 opens the map at that year.
         const hashYear = /^#-?\d+$/.test(location.hash) ? Number(location.hash.slice(1)) : null;
-        showIndex(hashYear === null ? YEARS.length - 1 : indexForYear(hashYear));
+        const initialIndex = hashYear === null ? YEARS.length - 1 : indexForYear(hashYear);
+        const initialCountry = new URLSearchParams(location.search).get('country');
+        showIndex(initialIndex).then(() => {
+            if (initialCountry && currentIndex === initialIndex) {
+                selectCountry(initialCountry);
+            }
+        });
     </script>
 </body>
 </html>

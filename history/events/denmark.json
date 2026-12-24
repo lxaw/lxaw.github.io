@@ -165,15 +165,16 @@
   {
     "id": "denmark-1721-hans-egede-lands-in-greenland",
     "title": "Hans Egede lands in Greenland",
-    "date": "1721",
+    "date": "3 Jul 1721",
     "year-from": 1721,
-    "place": "Nuuk, Greenland",
-    "lat": 64.18,
-    "lon": -51.72,
+    "place": "Kangeq, near Nuuk, Greenland",
+    "lat": 64.117,
+    "lon": -52.067,
     "country": "Denmark",
+    "also": ["Greenland"],
     "polity": "Denmark–Norway",
     "importance": 3,
-    "description": "A missionary founds a settlement, beginning the Danish colonisation of Greenland.",
+    "description": "Hans Egede and his party establish a mission on Kangeq Island, beginning the Danish–Norwegian colonisation of Greenland.",
     "source": "https://en.wikipedia.org/wiki/Hans_Egede"
   },
   {
@@ -358,6 +359,7 @@
     "lat": 64.18,
     "lon": -51.72,
     "country": "Denmark",
+    "also": ["Greenland"],
     "importance": 3,
     "description": "Greenland gains its own parliament and government within the kingdom.",
     "source": "https://en.wikipedia.org/wiki/Greenland"
@@ -471,12 +473,13 @@
     "title": "Arctic security agreement with the United States",
     "date": "22 Sep 2026",
     "year-from": 2026,
-    "place": "Copenhagen",
-    "lat": 55.676,
-    "lon": 12.568,
+    "place": "United Nations headquarters, New York",
+    "lat": 40.749,
+    "lon": -73.968,
     "country": "Denmark",
+    "also": ["Greenland"],
     "importance": 2,
-    "description": "After months of threats by Trump to acquire Greenland, Denmark, Greenland and the United States sign an agreement to strengthen Arctic and North Atlantic security.",
-    "source": "https://en.wikipedia.org/wiki/2026"
+    "description": "Greenland, Denmark and the United States sign an agreement allowing the US military to expand its operations in Greenland.",
+    "source": "https://www.pbs.org/newshour/world/watch-trump-signs-agreement-with-leaders-of-denmark-and-greenland"
   }
 ]
