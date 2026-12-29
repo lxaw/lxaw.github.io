@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 731 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 731 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 732 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 732 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,15 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/1709.07871" target="_blank" rel="noopener noreferrer">FiLM: Visual Reasoning with a General Conditioning Layer</a></td>
+                <td>Ethan Perez et al</td>
+                <td>2017</td>
+                <td>visual reasoning, feature-wise modulation, conditional computation, visual question answering, multimodal learning</td>
+                <td>AAAI 2018</td>
+                <td>FiLM conditions a neural network by predicting a scale and shift for each intermediate feature channel from another input. For visual reasoning, a GRU encodes the question and generates these parameters for residual blocks in a convolutional image-processing network. The same transformation applies across spatial positions, letting language amplify, suppress, or negate feature maps; combined with ReLU, it also changes which activations survive. This provides a flexible way to adapt visual computation to a question using only image-question-answer supervision, without explicit reasoning programs or a fixed inventory of modules. The paper generalizes conditional normalization by separating feature-wise affine conditioning from normalization itself. Ablations examine where modulation is placed and the roles of scaling, shifting, and repeated conditioning. Feature visualizations and parameter analyses investigate how question-dependent channel selection can indirectly localize relevant objects and organize computation across depth. A zero-shot extension combines FiLM parameters from related questions to express unseen attribute combinations. Remaining limitations include memorized attribute combinations, catastrophic forgetting during adaptation, occlusion-related errors, and logically inconsistent answers; the analogy procedure also relies on a parser and applies only to certain questions.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/2612.20448" target="_blank" rel="noopener noreferrer">The Cost of Pruning Looped Language Models</a></td>

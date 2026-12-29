@@ -277,5 +277,14 @@
     "venue": "Arxiv",
     "description": "A looped language model can stop after fewer complete passes or skip selected layers on particular passes. Nain et al. compare these choices without recovery training, matching the number of skipped layer executions. Skipping a layer on one visit leaves its weights available on other visits, so the pruning decision concerns a layer and a pass together. The authors compare fixed schedules with selections based on changes to hidden states, calibration perplexity, and a gradient-based estimate of importance. They examine whether successive passes change the hidden state progressively less and whether later passes can repair errors introduced earlier. This distinction helps explain why the location of a skipped layer can matter as much as its estimated importance. The study includes conventional Transformers and models given a loop after training to separate sensitivity to pruning from the ability to stop early. The evaluation covers perplexity and multiple-choice tasks, leaving long-form generation and the effects of recovery training open.",
     "link": "https://arxiv.org/pdf/2612.20448"
+  },
+  {
+    "title": "FiLM: Visual Reasoning with a General Conditioning Layer",
+    "author": "Ethan Perez et al",
+    "year": "2017",
+    "topic": "visual reasoning, feature-wise modulation, conditional computation, visual question answering, multimodal learning",
+    "venue": "AAAI 2018",
+    "description": "FiLM conditions a neural network by predicting a scale and shift for each intermediate feature channel from another input. For visual reasoning, a GRU encodes the question and generates these parameters for residual blocks in a convolutional image-processing network. The same transformation applies across spatial positions, letting language amplify, suppress, or negate feature maps; combined with ReLU, it also changes which activations survive. This provides a flexible way to adapt visual computation to a question using only image-question-answer supervision, without explicit reasoning programs or a fixed inventory of modules. The paper generalizes conditional normalization by separating feature-wise affine conditioning from normalization itself. Ablations examine where modulation is placed and the roles of scaling, shifting, and repeated conditioning. Feature visualizations and parameter analyses investigate how question-dependent channel selection can indirectly localize relevant objects and organize computation across depth. A zero-shot extension combines FiLM parameters from related questions to express unseen attribute combinations. Remaining limitations include memorized attribute combinations, catastrophic forgetting during adaptation, occlusion-related errors, and logically inconsistent answers; the analogy procedure also relies on a parser and applies only to certain questions.",
+    "link": "https://arxiv.org/pdf/1709.07871"
   }
 ]
