@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 732 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 732 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 733 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 733 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,15 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2202.01169" target="_blank" rel="noopener noreferrer">Unified Scaling Laws for Routed Language Models</a></td>
+                <td>Aidan Clark et al</td>
+                <td>2022</td>
+                <td>scaling laws, mixture of experts, routed language models, conditional computation, effective parameter count</td>
+                <td>Arxiv</td>
+                <td>Routed language models separate total parameter capacity from the computation used for each token, so parameter count alone cannot describe their scaling. This paper develops an empirical law relating language-model loss to base model size and expert count, comparing Sinkhorn-balanced mixture-of-experts routing, deterministic token-based hashing, and reinforcement-learning routers. A multiplicative interaction between the logarithms of model size and expert count captures diminishing returns from adding experts as the base model grows. A saturating transformation of expert count accounts for deviations at both small and large expert counts. Rewriting the law in terms of inference FLOPs and total parameters extends the framework across changes in routing frequency and the number of experts activated per token. The resulting effective parameter count maps routed models to dense models with comparable predicted loss, providing a common basis for reasoning about capacity and computation. These are empirical relationships conditioned on the training setup: the models have not converged, and coefficients depend on token budget and learning-rate schedule. Extrapolated limits on when routing stops helping are sensitive to fitted coefficients, while FLOPs alone do not capture communication or deployment latency.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/1709.07871" target="_blank" rel="noopener noreferrer">FiLM: Visual Reasoning with a General Conditioning Layer</a></td>
