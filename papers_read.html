@@ -19,8 +19,8 @@
             <p class="muted">I typically use this to organize papers I found interesting. Please feel free to do whatever you want with it. Note that this is not every single paper I have ever read, just a collection of ones that I remember to put down.</p>
         </div>
         
-        <p id="paperCount">So far, we have read 723 papers. Let's keep it up!</p> 
-        <small id="searchCount">Your search returned 723 papers. Nice!</small>
+        <p id="paperCount">So far, we have read 731 papers. Let's keep it up!</p> 
+        <small id="searchCount">Your search returned 731 papers. Nice!</small>
         
         <div class="search-inputs">
             <input type="text" id="titleSearch" placeholder="Search title...">
@@ -44,6 +44,78 @@
             </tr>
         </thead>
         <tbody>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2612.20448" target="_blank" rel="noopener noreferrer">The Cost of Pruning Looped Language Models</a></td>
+                <td>Aakash Kumar Nain et al</td>
+                <td>2026</td>
+                <td>looped language models, depth pruning, inference efficiency, adaptive depth</td>
+                <td>Arxiv</td>
+                <td>A looped language model can stop after fewer complete passes or skip selected layers on particular passes. Nain et al. compare these choices without recovery training, matching the number of skipped layer executions. Skipping a layer on one visit leaves its weights available on other visits, so the pruning decision concerns a layer and a pass together. The authors compare fixed schedules with selections based on changes to hidden states, calibration perplexity, and a gradient-based estimate of importance. They examine whether successive passes change the hidden state progressively less and whether later passes can repair errors introduced earlier. This distinction helps explain why the location of a skipped layer can matter as much as its estimated importance. The study includes conventional Transformers and models given a loop after training to separate sensitivity to pruning from the ability to stop early. The evaluation covers perplexity and multiple-choice tasks, leaving long-form generation and the effects of recovery training open.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2609.01343" target="_blank" rel="noopener noreferrer">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</a></td>
+                <td>Shaowen Wang et al</td>
+                <td>2026</td>
+                <td>scaling laws, looped transformers, mixture of experts, compute efficiency, KV cache</td>
+                <td>Arxiv</td>
+                <td>SMELT studies whether reusing layers is worthwhile when a looped model and a conventional sparse Transformer have comparable per-token FLOPs, parameter counts, and KV cache requirements. The looped model narrows its hidden dimension to pay for a second traversal, increases the expert count to restore parameter capacity, and adjusts attention head size and grouped-query attention to match cache usage. The authors vary which layers repeat, the ratio of effective depth to width, and the number of passes. Their chosen architecture runs the middle half of the stack twice, leaving the input and output layers independent. They fit separate scaling laws across model sizes and sparsity levels to study how the tradeoff changes with training compute and data. Attention and residual stream measurements probe whether the second visit refines information retrieved on the first. Matching arithmetic and memory budgets leaves hardware utilization and the latency of sequential passes open to measurement.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2609.35751" target="_blank" rel="noopener noreferrer">How to Loop MoE: Flatten the Experts, Untie the Attention</a></td>
+                <td>Shouren Wang et al</td>
+                <td>2026</td>
+                <td>looped transformers, mixture of experts, attention, parameter sharing, expert routing</td>
+                <td>Arxiv</td>
+                <td>Foil redistributes a fixed budget of expert parameters and expert calls across layers and recurrent passes. Each flattening step halves the number of distinct expert layers, doubles the experts available at each layer, and doubles the number of passes through the block. A token makes the same number of routing decisions overall, but each decision draws from a larger pool. The passes share experts and routers while retaining independent attention weights. Each attention module can therefore change the representation presented to a shared router and influence which experts the token visits next. The authors vary pool size, repetition count, and attention sharing to study how these choices interact. They also examine the relative strength of the router’s preferred choices, since even traffic across experts can conceal weak preferences for individual tokens. The main comparison is among looped architectures. Matching both expert parameters and calls in a conventional stack would change the fraction of experts activated per layer.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2606.16825" target="_blank" rel="noopener noreferrer">Tying the Loop - Tied Expert Layers in Mixture-of-Experts Language Models</a></td>
+                <td>Martin Jaggi</td>
+                <td>2026</td>
+                <td>mixture of experts, expert tying, parameter sharing, routing, memory efficiency</td>
+                <td>Arxiv</td>
+                <td>Sparse routing limits how many experts a token uses, but the model still needs to store the full expert pool at each layer. Jaggi shares one pool of feed-forward experts across a group of consecutive Transformer layers. Each layer retains its own attention, normalization, and router, allowing it to transform the token representation before selecting from the common pool. The same expert weights can serve different functions at successive depths because their inputs change. The paper progressively ties the experts, attention, and routers to separate the contribution of each component. It tracks both language modeling loss and how often successive layers select the same experts, since similar routing decisions need not imply similar predictive quality. The saved parameter budget can also fund a larger shared pool while keeping the number of active experts per token fixed. This exposes a tradeoff between maintaining separate expert pools at each depth and giving each routing decision more choices.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://aclanthology.org/2023.sustainlp-1.5.pdf" target="_blank" rel="noopener noreferrer">Lessons on Parameter Sharing across Layers in Transformers</a></td>
+                <td>Sho Takase et al</td>
+                <td>2023</td>
+                <td>parameter sharing, transformer depth, machine translation, speech translation</td>
+                <td>SustaiNLP</td>
+                <td>Takase and Kiyono separate the number of distinct Transformer layers from the number of times the model applies them. A translation model can spend its parameter budget on several narrower layers and reuse them to build a deeper stack. The paper compares three ways to arrange those layers. With three sets of weights and six applications, Sequence repeats each layer in place (AABBCC), Cycle repeats the whole stack (ABCABC), and Cycle (Rev) reverses the final traversal (ABCCBA). The reverse schedule pairs the bottom and top layers, motivated by the idea that later stages may benefit from more freedom than repeated applications of the same final layer allow. The authors compare these schedules with a Universal Transformer that repeatedly applies one wider layer, examining both parameter count and training time. The experiments cover machine translation and speech translation. The design separates the choice of how many distinct transformations to learn from the order in which to compose them.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2612.13385" target="_blank" rel="noopener noreferrer">Scaling Looped Language Models: Regularization and Efficiency in Depth</a></td>
+                <td>Boyi Zeng et al</td>
+                <td>2026</td>
+                <td>looped language models, mixture of experts, weight sharing, depth upcycling, regularization</td>
+                <td>Arxiv</td>
+                <td>MiMiMo adds computational depth to a pretrained HySparse2 mixture-of-experts model by passing the output of a 22-layer decoder block back through the block once. The two passes share only the routed experts. Each has its own attention, router, always-active expert, and normalization parameters, so the second pass can select a different combination of the same experts for each token. Most of the block’s parameters reside in the routed experts, making this specialization inexpensive in parameter count. The authors compare repeating individual layers, repeating the entire block with all weights tied, and depth upcycling, which gives the second pass an independent copy of every weight. Holding the extra computation fixed helps isolate how weight sharing affects memorization when training repeatedly on scarce agent trajectories. The authors hypothesize that tying the experts regularizes training by preventing the two copies from drifting apart. The study also examines whether spending more computation per token shortens agent rollouts, separating the number of model calls from the length of each response. Shorter rollouts alone do not establish lower inference cost.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2612.09434" target="_blank" rel="noopener noreferrer">RIPPLE: Exploiting Token Stability Propagation for Efficient Diffusion LLM Decoding</a></td>
+                <td>Xinchen Ma et al</td>
+                <td>2026</td>
+                <td>masked diffusion language models, parallel decoding, token stability, adaptive scheduling</td>
+                <td>Arxiv</td>
+                <td>RIPPLE uses the observation that predictions at nearby positions tend to stabilize in quick succession to decide where a masked diffusion model should decode next. A fixed block schedule can leave confident predictions waiting for unrelated positions in earlier blocks. RIPPLE advances the right edge of its decoding window with each token committed, while the left edge tracks the first remaining mask. Within the window, confidence determines how many tokens to commit in parallel. Outside it, a position can become a seed if its prediction is both confident and stable. Stability is measured by a decay-weighted average of KL divergences between the current predictive distribution and cached distributions from recent steps. The decoder commits each seed immediately and admits nearby masked positions to the next window under a lower confidence threshold. These neighbors still need to meet the stricter commitment criterion. Several disjoint regions can thus advance in a single forward pass without retraining. The evaluation measures decoding steps, leaving the wall-clock cost of caching and comparing distributions unresolved.</td>
+            </tr>
+        
+            <tr>
+                <td><a href="https://arxiv.org/pdf/2612.10463" target="_blank" rel="noopener noreferrer">Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models</a></td>
+                <td>Sungyoon Kim et al</td>
+                <td>2026</td>
+                <td>block diffusion, mixture of experts, expert parallelism, megakernels, LLM serving</td>
+                <td>Arxiv</td>
+                <td>Sillage exploits two properties of block-diffusion MoE inference. Each denoising step exposes many token positions in parallel, and the busiest GPU in a given layer often stays the same across steps. A persistent kernel per MoE layer fuses token dispatch, expert computation, and output combination. GPUs pull token activations over NVLink and group them by expert for batched computation. Idle workers run the shared expert while waiting for routed work. A host planner uses recent routing counts to replicate heavily used experts on lightly loaded GPUs. Reusing these replicas across steps amortizes the cost of copying their weights. The decoding engine captures each denoising step in a CUDA graph, including token commitment and batch updates. Each vocabulary shard reports its maximum logit, token index, and log-sum-exp, enough to recover the winning token&#x27;s full-softmax probability. The engine can also skip committed positions whose cached keys and values appear stable. This approximation can prolong denoising when tokens remain editable, and the megakernel needs enough active rows to offset its scheduling overhead.</td>
+            </tr>
         
             <tr>
                 <td><a href="https://arxiv.org/pdf/2612.21381" target="_blank" rel="noopener noreferrer">Structured Category-wise Selective On-Policy Distillation</a></td>
